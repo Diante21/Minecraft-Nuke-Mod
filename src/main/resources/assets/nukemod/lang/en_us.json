@@ -1,0 +1,20 @@
+{
+
+  "item.nukemod.uranium_ingot": "Uranium Ingot",
+  "item.nukemod.raw_uranium": "Raw Uranium",
+  "item.nukemod.uranium_chisel": "Uranium Chisel",
+
+  "block.nukemod.uranium_ore": "Uranium Ore",
+  "block.nukemod.uranium_block": "Uranium Block",
+  "block.nukemod.uranium_deepslate_ore": "Uranium Deepslate Ore",
+  "block.nukemod.uranium_brick_block": "Uranium Brick Block",
+  "block.nukemod.radioactive_uranium_block": "Radioactive Uranium Block",
+
+  "creativetab.nukemod.uranium_items_tab": "Uranium Items",
+  "creativetab.nukemod.uranium_blocks_tab": "Uranium Blocks",
+
+
+  "item.nukemod.plutonium_ingot": "Plutonium Ingot",
+
+  "tooltip.nukemod.radioactive_uranium_block": "This block emits radiation. Prolonged exposure may cause harm."
+}

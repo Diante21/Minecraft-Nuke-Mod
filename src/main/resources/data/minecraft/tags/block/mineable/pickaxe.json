@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "nukemod:uranium_ore",
+    "nukemod:uranium_deepslate_ore",
+    "nukemod:uranium_block",
+    "nukemod:uranium_brick_block"
+  ]
+}

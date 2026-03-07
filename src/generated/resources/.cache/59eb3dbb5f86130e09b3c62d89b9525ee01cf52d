@@ -1,0 +1,6 @@
+// 1.20.1	2026-03-06T21:50:24.0731773	Loot Tables
+3169795a76ffc1f6a2e4e1af6e88bce4bb3cc21f data/nukemod/loot_tables/blocks/radioactive_uranium_block.json
+ae89fc0c25563192f94678c8f66e1de82834f6ce data/nukemod/loot_tables/blocks/uranium_block.json
+4a3fa668bb2eb134a9ea158839c9d64ef06fb2f8 data/nukemod/loot_tables/blocks/uranium_brick_block.json
+ce28d5313c26532855bf9de145e32f08e26a3823 data/nukemod/loot_tables/blocks/uranium_deepslate_ore.json
+8f4cbcb921b4bdccd63cc052591d37ffe4310256 data/nukemod/loot_tables/blocks/uranium_ore.json

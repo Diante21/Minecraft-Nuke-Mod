@@ -1,0 +1,11 @@
+{
+  "geiger_tick": {
+    "subtitle": "Geiger Counter Tick",
+    "sounds": [
+      {
+        "name": "nukemod:geiger_tick",
+        "stream": false
+      }
+    ]
+  }
+}

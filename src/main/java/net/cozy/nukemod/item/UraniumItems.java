@@ -1,0 +1,37 @@
+package net.cozy.nukemod.item;
+
+import net.cozy.nukemod.NukeMod;
+import net.cozy.nukemod.item.custom.ChiselItem;
+import net.cozy.nukemod.item.custom.UraniumSwordItem;
+import net.minecraft.world.item.Item;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public class UraniumItems {
+    // Create a Deferred Register to hold Items. You can create one for each type of registry (Blocks, Items, Entities, etc.)
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, NukeMod.MOD_ID);
+
+    public static final RegistryObject<Item> URANIUM_INGOT = ITEMS.register("uranium_ingot",
+            () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> RAW_URANIUM = ITEMS.register("raw_uranium",
+            () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> URANIUM_CHISEL = ITEMS.register("uranium_chisel",
+            () -> new ChiselItem(new Item.Properties().durability(32)));
+
+    public static final RegistryObject<Item> URANIUM_SWORD = ITEMS.register("uranium_sword",
+            () -> new UraniumSwordItem(new Item.Properties().durability(250)));
+
+    public static void register(IEventBus eventBus)
+    {
+        ITEMS.register(eventBus);
+    }
+
+}
+
+
+
