@@ -11,7 +11,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
 
-/*
+
+
+
 // This class is responsible for generating block tags for our mod's blocks
 public class ModBlockTagProvider extends BlockTagsProvider {
 
@@ -29,4 +31,3 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(UraniumBlocks.URANIUM_DEEPSLATE_ORE.get());
     }
 }
-*/

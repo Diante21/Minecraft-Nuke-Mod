@@ -50,13 +50,13 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     }
 
     protected LootTable.Builder createOreDrops(Block oreBlock, Item item, int minDrops, int maxDrops) {
-        return this.createSilkTouchDispatchTable(
+        return createSilkTouchDispatchTable(
                 oreBlock,
                 this.applyExplosionDecay(
                         oreBlock,
                         LootItem.lootTableItem(item)
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(minDrops, maxDrops)))
-                                .apply(ApplyBonusCount.addOreBonusCount(Enchantments.f_44987_))));
+                                .apply(ApplyBonusCount.addOreBonusCount(Enchantments.SHARPNESS))));
 
     }
 

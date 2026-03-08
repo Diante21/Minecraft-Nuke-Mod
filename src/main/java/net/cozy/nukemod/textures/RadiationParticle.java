@@ -26,7 +26,7 @@ public class RadiationParticle extends TextureSheetParticle {
      */
     public void selectSprite(SpriteSet sprites) {
         // TextureSheetParticle has an exposed helper that takes a SpriteSet in this mapping.
-        this.m_108335_(sprites);
+        this.setSpriteFromAge(sprites);
     }
 
     @Override
@@ -42,10 +42,13 @@ public class RadiationParticle extends TextureSheetParticle {
         this.zd *= 0.95;
     }
 
+    @Override
+    public ParticleRenderType getRenderType() {
+        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    }
+
+
     // In this workspace the Particle API is still showing the obfuscated method name.
     // Use the translucent particle sheet render type.
-    @Override
-    public ParticleRenderType m_7556_() {
-        return ParticleRenderType.f_107432_;
-    }
+
 }

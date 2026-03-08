@@ -18,7 +18,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-
 import java.util.function.Consumer;
 
 public class RadioactiveBlock extends Block {
@@ -38,7 +37,6 @@ public class RadioactiveBlock extends Block {
         // Sound is handled client-side in animateTick only.
     }
 
-    @Override
     public InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand p_60507_, BlockHitResult pHitResult) {
         // Keep this for future right-click behavior.
         // Sound is handled client-side in animateTick only.
