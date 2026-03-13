@@ -2,25 +2,16 @@ package net.cozy.nukemod.datagen;
 
 import net.cozy.nukemod.block.UraniumBlocks;
 import net.cozy.nukemod.item.UraniumItems;
-import net.minecraft.advancements.critereon.EnchantmentPredicate;
-import net.minecraft.advancements.critereon.ItemPredicate;
-import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.data.loot.BlockLootSubProvider;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.HashMap;
 import java.util.Set;
@@ -38,7 +29,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         // Blocks that just drop themselves
         this.dropSelf(UraniumBlocks.URANIUM_BLOCK.get());
         this.dropSelf(UraniumBlocks.URANIUM_BRICK_BLOCK.get());
-        this.dropSelf(UraniumBlocks.RADIOACTIVE_URANIUM_BLOCK.get());
+        this.dropSelf(UraniumBlocks.RADIOACTIVE_URANIUM_ORE.get());
 
         // Ores drop raw uranium (2-5, with fortune and silk touch support)
         this.add(UraniumBlocks.URANIUM_ORE.get(),
@@ -49,6 +40,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
     }
 
+
+    // Helper method to create loot tables for ore blocks that drop items with fortune and silk touch support
     protected LootTable.Builder createOreDrops(Block oreBlock, Item item, int minDrops, int maxDrops) {
         return createSilkTouchDispatchTable(
                 oreBlock,

@@ -56,15 +56,27 @@ public class UraniumBlocks {
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.METAL)));
 
-    public static final RegistryObject<Block> RADIOACTIVE_URANIUM_BLOCK = registerBlock("radioactive_uranium_block",
+    public static final RegistryObject<Block> RADIOACTIVE_URANIUM_ORE = registerBlock("radioactive_uranium_ore",
             () -> new RadioactiveBlock(BlockBehaviour.Properties.of()
                     .strength(10f)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.METAL)));
+/*
 
 
+    // This map allows us to easily retrieve the radioactive block instance by its name, which is useful for the tooltip logic in the BlockItem registration.
+    private static Map<String, Block> radioactiveBlocks = Map.of(
+              "radioactive_uranium_block", RADIOACTIVE_URANIUM_BLOCK.get()
+    );
 
-
+    // Helper method to get the radioactive block instance by name, which is used in the tooltip logic for the BlockItem registration.
+    Map.Entry<String, Block> getRadioactiveBlockEntry(String name) {
+        return radioactiveBlocks.entrySet().stream()
+                .filter(entry -> entry.getKey().equals(name))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("No radioactive block found with name: " + name));
+    }
+*/
 
     /**
      * Helper method to register a block and its corresponding BlockItem so that it shows up in the creative inventory

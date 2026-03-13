@@ -39,7 +39,7 @@
                   "function": "minecraft:set_count"
                 },
                 {
-                  "enchantment": "minecraft:fortune",
+                  "enchantment": "minecraft:sharpness",
                   "formula": "minecraft:ore_drops",
                   "function": "minecraft:apply_bonus"
                 },

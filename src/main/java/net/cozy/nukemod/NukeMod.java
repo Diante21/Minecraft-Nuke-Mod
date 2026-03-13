@@ -82,7 +82,7 @@ public class NukeMod
             event.accept(UraniumBlocks.URANIUM_ORE);
             event.accept(UraniumBlocks.URANIUM_DEEPSLATE_ORE);
             event.accept(UraniumBlocks.URANIUM_BRICK_BLOCK);
-            event.accept(UraniumBlocks.RADIOACTIVE_URANIUM_BLOCK);
+            event.accept(UraniumBlocks.RADIOACTIVE_URANIUM_ORE);
         }
 
 

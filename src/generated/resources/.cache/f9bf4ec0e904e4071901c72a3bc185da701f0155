@@ -1,15 +1,15 @@
-// 1.20.1	2026-03-06T22:11:18.1076889	Block States: nukemod
-014204a201d8ee9f9a8ed4aebdb7637ba046f28c assets/nukemod/blockstates/radioactive_uranium_block.json
+// 1.20.1	2026-03-11T23:10:04.5175877	Block States: nukemod
+f1af254549d3023c39ed21e9d7d54f05b771eff1 assets/nukemod/blockstates/radioactive_uranium_ore.json
 048c7d2a32ca134abd8e8b41920ed4b370a2d2b0 assets/nukemod/blockstates/uranium_block.json
 d0f43de7f4a245abc820e0b8395551fe760fbc68 assets/nukemod/blockstates/uranium_brick_block.json
 f992bd94792a151e63cb5293171bca773eae9ca0 assets/nukemod/blockstates/uranium_deepslate_ore.json
 34feee074f5735f372c123bcf1a6a12636cef0b1 assets/nukemod/blockstates/uranium_ore.json
-079eabc26ff29c1bb4b3f70213417c13e59e8d92 assets/nukemod/models/block/radioactive_uranium_block.json
+448d87acdadfb6d5269fc91ebe0f42541d724301 assets/nukemod/models/block/radioactive_uranium_ore.json
 98c8a7d461a8105996735dc6c8df83020a7a12b2 assets/nukemod/models/block/uranium_block.json
 f74c00bec1fb97241c970ccdca4cf5a43377336f assets/nukemod/models/block/uranium_brick_block.json
 02e7bb8efdc3b67d3003b06ed435991cb27bbf1f assets/nukemod/models/block/uranium_deepslate_ore.json
 e16ca0982670eea00de5f7167f7072434e25f6c9 assets/nukemod/models/block/uranium_ore.json
-ce9a3d11a3ca30634ea4caf0b98d75236b0e7365 assets/nukemod/models/item/radioactive_uranium_block.json
+5810854888dfb45ca88fb6ab445943b7dfcb2150 assets/nukemod/models/item/radioactive_uranium_ore.json
 42ae25099c03a22dce1a7e2f7da0f93329cfc151 assets/nukemod/models/item/uranium_block.json
 0a3c77707b45066ac21fea12f81db649f9288da8 assets/nukemod/models/item/uranium_brick_block.json
 a44c4759c118966ad5ba103bfc221b84f34604a1 assets/nukemod/models/item/uranium_deepslate_ore.json

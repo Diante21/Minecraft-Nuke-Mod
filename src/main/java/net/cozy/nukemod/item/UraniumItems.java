@@ -26,6 +26,9 @@ public class UraniumItems {
     public static final RegistryObject<Item> URANIUM_SWORD = ITEMS.register("uranium_sword",
             () -> new UraniumSwordItem(new Item.Properties().durability(250)));
 
+
+
+
     public static void register(IEventBus eventBus)
     {
         ITEMS.register(eventBus);

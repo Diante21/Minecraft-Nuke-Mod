@@ -26,7 +26,14 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(UraniumBlocks.URANIUM_BLOCK.get())
                 .add(UraniumBlocks.URANIUM_BRICK_BLOCK.get())
-                .add(UraniumBlocks.RADIOACTIVE_URANIUM_BLOCK.get())
+                .add(UraniumBlocks.RADIOACTIVE_URANIUM_ORE.get())
+                .add(UraniumBlocks.URANIUM_ORE.get())
+                .add(UraniumBlocks.URANIUM_DEEPSLATE_ORE.get());
+
+        tag(BlockTags.NEEDS_DIAMOND_TOOL)
+                .add(UraniumBlocks.URANIUM_BLOCK.get())
+                .add(UraniumBlocks.URANIUM_BRICK_BLOCK.get())
+                .add(UraniumBlocks.RADIOACTIVE_URANIUM_ORE.get())
                 .add(UraniumBlocks.URANIUM_ORE.get())
                 .add(UraniumBlocks.URANIUM_DEEPSLATE_ORE.get());
     }

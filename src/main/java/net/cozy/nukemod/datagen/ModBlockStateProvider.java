@@ -19,7 +19,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
         blockWithItem(UraniumBlocks.URANIUM_BLOCK);
         blockWithItem(UraniumBlocks.URANIUM_BRICK_BLOCK);
-        blockWithItem(UraniumBlocks.RADIOACTIVE_URANIUM_BLOCK);
+        blockWithItem(UraniumBlocks.RADIOACTIVE_URANIUM_ORE);
 
         // Ores
         blockWithItem(UraniumBlocks.URANIUM_ORE);

@@ -34,7 +34,7 @@ public class UraniumCreativeModeTab {
                         output.accept(UraniumBlocks.URANIUM_DEEPSLATE_ORE.get().asItem());
                         output.accept(UraniumBlocks.URANIUM_BLOCK.get().asItem());
                         output.accept(UraniumBlocks.URANIUM_BRICK_BLOCK.get().asItem());
-                        output.accept(UraniumBlocks.RADIOACTIVE_URANIUM_BLOCK.get().asItem());
+                        output.accept(UraniumBlocks.RADIOACTIVE_URANIUM_ORE.get().asItem());
                     })
                     .build());
 
