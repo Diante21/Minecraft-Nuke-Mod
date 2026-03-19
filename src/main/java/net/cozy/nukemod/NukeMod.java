@@ -2,6 +2,7 @@ package net.cozy.nukemod;
 
 import com.mojang.logging.LogUtils;
 import net.cozy.nukemod.block.UraniumBlocks;
+import net.cozy.nukemod.entities.ModEntites;
 import net.cozy.nukemod.item.PlutoniumItems;
 import net.cozy.nukemod.item.UraniumCreativeModeTab;
 import net.cozy.nukemod.item.UraniumItems;
@@ -51,6 +52,8 @@ public class NukeMod
         NukeModParticles.register(modEventBus);
 
         ModSounds.register(modEventBus);
+
+        ModEntites.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
