@@ -9,7 +9,6 @@ import net.minecraft.world.level.Level;
 
 /**
  * Small helper for applying "radiation"-style effects.
- *
  * Keep gameplay logic out of individual blocks/items so you can reuse it.
  */
 public final class RadiationHelper {
