@@ -2,8 +2,10 @@ package net.cozy.nukemod;
 
 import com.mojang.logging.LogUtils;
 import net.cozy.nukemod.block.UraniumBlocks;
-import net.cozy.nukemod.entities.ModEntites;
+import net.cozy.nukemod.entities.ModEntities;
 import net.cozy.nukemod.item.PlutoniumItems;
+import net.cozy.nukemod.nn.zombies.SmartZombieEntity;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.cozy.nukemod.item.UraniumCreativeModeTab;
 import net.cozy.nukemod.item.UraniumItems;
 import net.cozy.nukemod.sounds.ModSounds;
@@ -53,13 +55,25 @@ public class NukeMod
 
         ModSounds.register(modEventBus);
 
-        ModEntites.register(modEventBus);
+        ModEntities.register(modEventBus);
+
+
+
+        ModEntities.ENTITY_TYPES.register(modEventBus);   // 1. register entity types
+        modEventBus.addListener(this::registerAttributes);
+
+        // Register entity attributes
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
         // Register our mod's ForgeConfigSpec so that Forge can create and load the config file for us
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+    }
+
+    // Register the entity attributes for our custom entities
+    private void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(ModEntities.SMART_ZOMBIE.get(), SmartZombieEntity.createAttributes().build());
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)

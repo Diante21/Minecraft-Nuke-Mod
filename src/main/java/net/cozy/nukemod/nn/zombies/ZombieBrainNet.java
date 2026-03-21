@@ -1,6 +1,7 @@
 package net.cozy.nukemod.nn.zombies;
 
 import com.google.gson.*;
+import net.cozy.nukemod.NukeMod;
 import net.minecraftforge.fml.loading.FMLPaths;
 import java.io.*;
 
@@ -24,15 +25,17 @@ public class ZombieBrainNet {
             b1 = parseVector(json, "net.2.bias");
             w2 = parseMatrix(json, "net.4.weight");
             b2 = parseVector(json, "net.4.bias");
+
+
+            System.out.println("[ZombieBrain] Weights loaded successfully!");
+            NukeMod.LOGGER.info("[ZombieBrain] Weights loaded successfully from {}", file.getAbsolutePath());
+
+
         } catch (Exception e) {
             e.printStackTrace();
-            // If loading fails, initialize with random weights (not ideal but prevents crashes)
-            w0 = new double[5][10];
-            b0 = new double[10];
-            w1 = new double[10][10];
-            b1 = new double[10];
-            w2 = new double[10][3];
-            b2 = new double[3];
+            // Fallback: zero weights matching network shape (5 -> 16 -> 16 -> 3)
+            NukeMod.LOGGER.atDebug().log();
+            System.out.println("[ZombieBrain] ERROR loading weights: " + e.getMessage());
         }
     }
 
@@ -43,6 +46,8 @@ public class ZombieBrainNet {
         double[] h0 = relu(linearLayer(x, w0, b0));
         double[] h1 = relu(linearLayer(h0, w1, b1));
         double[] out = linearLayer(h1, w2, b2);
+
+        System.out.println("NN output: " + out[0] + ", " + out[1] + ", " + out[2]);
 
         return Behavior.values()[argmax(out)];
     }

@@ -1,7 +1,13 @@
 package net.cozy.nukemod.nn.zombies;
 
-import net.cozy.nukemod.item.UraniumItems;
+import net.cozy.nukemod.NukeMod;
+import net.cozy.nukemod.entities.ModEntities;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -13,27 +19,54 @@ public class SmartZombieEntity extends Zombie {
     private static final ZombieBrainNet BRAIN = new ZombieBrainNet();
     private ZombieBrainNet.Behavior currentBehavior = ZombieBrainNet.Behavior.CHARGE;
 
-
     public SmartZombieEntity(EntityType<? extends SmartZombieEntity> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
 
-    @Override
-    public void tick(){
-        super.tick();
-
-        if (tickCount % 20 == 0) { // Update behavior every second (20 ticks)
-           updateBehavior();
-        }
-
-        applyBehavior();
+    public SmartZombieEntity(Level level) {
+        super(ModEntities.SMART_ZOMBIE.get(), level);
     }
 
+
+
+    @Override
+    protected void registerGoals() {
+        // Intentionally skip super.registerGoals() so the default ZombieAttackGoal
+        // and MeleeAttackGoal don't fight against our custom movement logic.
+        // We keep only the built-in look/float goals by calling them explicitly.
+        this.goalSelector.removeAllGoals(goal -> true);
+        this.targetSelector.removeAllGoals(goal -> true);
+
+        this.goalSelector.addGoal(1, new FloatGoal(this));
+        this.goalSelector.addGoal(2, new OpenDoorGoal(this, true));
+        this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 20.0f));
+
+        // Keeping vanilla targeting so its still finds players.
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+
+        if (tickCount % 20 == 0) {
+            NukeMod.LOGGER.info("[SmartZombie] tick={} pos={}/{}/{}", tickCount,
+                    (int)getX(), (int)getY(), (int)getZ());
+            updateBehavior();
+        }
+
+        // Reissue navigation every tick so the zombie keeps moving toward the target
+        applyBehavior();
+    }
 
     // Update the zombie's behavior based on the neural network's prediction
     private void updateBehavior() {
         Player player = level().getNearestPlayer(this, 20);
-        if (player == null) return;
+        if (player == null) {
+            NukeMod.LOGGER.info("[SmartZombie] no player within 20 blocks");
+            return;
+        }
 
         // Build input vectors for the neural network
         double weapon = getWeaponCode(player);
@@ -42,7 +75,12 @@ public class SmartZombieEntity extends Zombie {
         double plaayerHp = player.getHealth();
         double playerSprinting = player.isSprinting() ? 1 : 0;
 
-        currentBehavior = BRAIN.predict(weapon, distance, zombieHp, plaayerHp, playerSprinting);
+        ZombieBrainNet.Behavior predicted = BRAIN.predict(weapon, distance, zombieHp, plaayerHp, playerSprinting);
+
+        NukeMod.LOGGER.info("[SmartZombie] weapon={} dist={} zHP={} pHP={} sprint={} -> {}",
+                weapon, String.format("%.1f", distance), zombieHp, plaayerHp, playerSprinting, predicted);
+
+        currentBehavior = predicted;
     }
 
     private void applyBehavior() {
@@ -52,21 +90,20 @@ public class SmartZombieEntity extends Zombie {
         switch (currentBehavior) {
 
             case RETREAT -> {
-                // Move directly away from the player
-                Vec3 away = position().subtract(player.position()).normalize();
-                setDeltaMovement(away.x * 0.3, getDeltaMovement().y, away.z * 0.3);
+                // Navigate to a point 8 blocks directly behind the zombie (away from player)
+                Vec3 away = position().subtract(player.position()).normalize().scale(8);
+                Vec3 retreatTarget = position().add(away);
+                getNavigation().moveTo(retreatTarget.x, retreatTarget.y, retreatTarget.z, 1.4);
             }
 
-            case CHARGE -> {
-                // Sprint straight at the player
-                getNavigation().moveTo(player, 1.4);
-            }
+            case CHARGE -> getNavigation().moveTo(player, 1.4);
 
             case CIRCLE_STRAFE -> {
-                // Orbit around the player at current distance
+                // Navigate to a point perpendicular to the player, maintaining distance
                 Vec3 toPlayer = player.position().subtract(position());
-                Vec3 strafe   = new Vec3(-toPlayer.z, 0, toPlayer.x).normalize();
-                setDeltaMovement(strafe.x * 0.25, getDeltaMovement().y, strafe.z * 0.25);
+                Vec3 strafe = new Vec3(-toPlayer.z, 0, toPlayer.x).normalize().scale(4);
+                Vec3 strafeTarget = position().add(strafe);
+                getNavigation().moveTo(strafeTarget.x, strafeTarget.y, strafeTarget.z, 1.0);
             }
         }
     }

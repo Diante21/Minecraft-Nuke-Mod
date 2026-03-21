@@ -8,17 +8,17 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-public class ModEntites {
+public class ModEntities {
 
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
         DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, net.cozy.nukemod.NukeMod.MOD_ID);
 
     public static final RegistryObject<EntityType<SmartZombieEntity>> SMART_ZOMBIE =
             ENTITY_TYPES.register("smart_zombie",
-                () -> EntityType.Builder
-                    .<SmartZombieEntity>of(SmartZombieEntity::new, MobCategory.MONSTER)
-                    .sized(0.6f, 1.95f) // size of the entity (width, height)
-                    .build("smart_zombie"));
+                    () -> EntityType.Builder
+                            .<SmartZombieEntity>of(SmartZombieEntity::new, MobCategory.MONSTER)
+                            .sized(0.6f, 1.95f)
+                            .build("smart_zombie"));
 
 
     public static void register(IEventBus eventBus) {
