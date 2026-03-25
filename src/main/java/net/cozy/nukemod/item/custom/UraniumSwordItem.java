@@ -1,11 +1,13 @@
 package net.cozy.nukemod.item.custom;
 
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tier;
 
-public class UraniumSwordItem extends Item {
+public class UraniumSwordItem extends SwordItem {
 
-    public UraniumSwordItem(Properties pProperties) {
-        super(pProperties);
+    public UraniumSwordItem(Tier tier, int attackDamageModifier, float attackSpeedModifier, Item.Properties properties) {
+        super(tier, attackDamageModifier, attackSpeedModifier, properties);
     }
 
 

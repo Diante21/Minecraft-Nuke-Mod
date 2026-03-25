@@ -24,7 +24,7 @@ public class UraniumItems {
             () -> new ChiselItem(new Item.Properties().durability(32)));
 
     public static final RegistryObject<Item> URANIUM_SWORD = ITEMS.register("uranium_sword",
-            () -> new UraniumSwordItem(new Item.Properties().durability(250)));
+            () -> new UraniumSwordItem(TieredItemTiers.URANIUM, 3, -2.4f, new Item.Properties().durability(250)));
 
     public static final RegistryObject<Item> URANIUM_ = ITEMS.register("uranium_nugget",
             () -> new Item(new Item.Properties()));

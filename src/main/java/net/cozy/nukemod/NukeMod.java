@@ -88,6 +88,10 @@ public class NukeMod
             event.accept(PlutoniumItems.RAW_PLUTONIUM);
         }
 
+        if(event.getTabKey() == CreativeModeTabs.COMBAT){
+            event.accept(UraniumItems.URANIUM_SWORD);
+        }
+
         if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(UraniumBlocks.URANIUM_BLOCK);
         }
