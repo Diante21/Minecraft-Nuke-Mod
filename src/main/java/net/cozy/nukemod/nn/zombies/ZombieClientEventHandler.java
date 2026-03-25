@@ -1,3 +1,6 @@
+// This class is responsible for registering the renderer for the Smart Zombie entity.
+// It uses the vanilla ZombieRenderer, so the Smart Zombie will look identical to a regular zombie in terms of visuals.
+
 package net.cozy.nukemod.nn.zombies;
 
 import net.cozy.nukemod.NukeMod;
@@ -8,7 +11,7 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = NukeMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = NukeMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ZombieClientEventHandler {
 
     @SubscribeEvent

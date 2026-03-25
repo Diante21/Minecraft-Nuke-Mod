@@ -1,3 +1,5 @@
+// Copyright (c) 2024 Cozy Studios, All Rights Reserved
+
 package net.cozy.nukemod.sounds;
 
 import net.cozy.nukemod.NukeMod;

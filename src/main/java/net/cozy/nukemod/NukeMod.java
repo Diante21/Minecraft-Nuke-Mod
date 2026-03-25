@@ -57,9 +57,6 @@ public class NukeMod
 
         ModEntities.register(modEventBus);
 
-
-
-        ModEntities.ENTITY_TYPES.register(modEventBus);   // 1. register entity types
         modEventBus.addListener(this::registerAttributes);
 
         // Register entity attributes
