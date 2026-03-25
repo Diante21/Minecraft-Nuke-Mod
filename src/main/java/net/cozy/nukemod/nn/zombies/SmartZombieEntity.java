@@ -1,3 +1,5 @@
+// A custom zombie entity that uses a neural network to decide whether to charge, retreat, or circle strafe around the player.
+
 package net.cozy.nukemod.nn.zombies;
 
 import net.cozy.nukemod.NukeMod;

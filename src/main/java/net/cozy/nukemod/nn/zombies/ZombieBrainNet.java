@@ -47,7 +47,7 @@ public class ZombieBrainNet {
         double[] h1 = relu(linearLayer(h0, w1, b1));
         double[] out = linearLayer(h1, w2, b2);
 
-        System.out.println("NN output: " + out[0] + ", " + out[1] + ", " + out[2]);
+        NukeMod.LOGGER.info("NN output: {}, {}, {}", out[0], out[1], out[2]);
 
         return Behavior.values()[argmax(out)];
     }

@@ -19,6 +19,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(UraniumItems.RAW_URANIUM.get());
         basicItem(UraniumItems.URANIUM_INGOT.get());
         basicItem(UraniumItems.URANIUM_SWORD.get());
+        basicItem(UraniumItems.URANIUM_CHISEL.get());
+
 
         // Plutonium items
         basicItem(PlutoniumItems.PLUTONIUM_INGOT.get());
