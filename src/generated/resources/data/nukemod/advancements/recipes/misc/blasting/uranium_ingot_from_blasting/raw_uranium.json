@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_uranium": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "nukemod:raw_uranium"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nukemod:blasting/uranium_ingot_from_blasting/raw_uranium"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_uranium",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nukemod:blasting/uranium_ingot_from_blasting/raw_uranium"
+    ]
+  },
+  "sends_telemetry_event": false
+}
