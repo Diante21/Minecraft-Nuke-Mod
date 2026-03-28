@@ -103,6 +103,11 @@ public class NukeMod
             event.accept(UraniumBlocks.RADIOACTIVE_URANIUM_ORE);
         }
 
+        if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES){
+            event.accept(UraniumItems.URANIUM_CHISEL);
+            event.accept(UraniumItems.URANIUM_AXE);
+        }
+
 
 
     }

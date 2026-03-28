@@ -2,8 +2,11 @@ package net.cozy.nukemod.item;
 
 import net.cozy.nukemod.NukeMod;
 import net.cozy.nukemod.item.custom.ChiselItem;
+import net.cozy.nukemod.item.custom.UraniumItemTiers.TieredItemTiers;
 import net.cozy.nukemod.item.custom.UraniumSwordItem;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ShovelItem;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -26,8 +29,11 @@ public class UraniumItems {
     public static final RegistryObject<Item> URANIUM_SWORD = ITEMS.register("uranium_sword",
             () -> new UraniumSwordItem(TieredItemTiers.URANIUM, 3, -2.4f, new Item.Properties().durability(250)));
 
-    public static final RegistryObject<Item> URANIUM_ = ITEMS.register("uranium_nugget",
-            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> URANIUM_AXE = ITEMS.register("uranium_axe",
+            () -> new AxeItem(TieredItemTiers.URANIUM, 5.0f, -3.0f, new Item.Properties().durability(250)));
+
+    public static final RegistryObject<Item> URANIUM_SHOVEL = ITEMS.register("uranium_shovel",
+            () -> new ShovelItem(TieredItemTiers.URANIUM, 1.5f, -3.0f, new Item.Properties()));
 
 
 

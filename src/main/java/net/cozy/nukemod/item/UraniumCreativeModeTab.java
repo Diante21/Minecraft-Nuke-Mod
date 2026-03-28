@@ -23,6 +23,8 @@ public class UraniumCreativeModeTab {
                         output.accept(UraniumItems.RAW_URANIUM.get());
                         output.accept(UraniumItems.URANIUM_CHISEL.get());
                         output.accept(UraniumItems.URANIUM_SWORD.get());
+                        output.accept(UraniumItems.URANIUM_AXE.get());
+                        output.accept(UraniumItems.URANIUM_SHOVEL.get());
                     })
                     .build());
 

@@ -1,6 +1,7 @@
-package net.cozy.nukemod.item;
+package net.cozy.nukemod.item.custom.UraniumItemTiers;
 
 import net.cozy.nukemod.item.UraniumItems;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -8,9 +9,7 @@ public enum TieredItemTiers implements Tier {
 
     // Define the URANIUM tier with appropriate values
     URANIUM(4, 2500, 9.5f, 4.0f, 20,
-            () -> Ingredient.of(UraniumItems.URANIUM_INGOT.get()));
-
-
+            () -> Ingredient.of(UraniumItems.URANIUM_INGOT.get(), Items.DIAMOND));
 
 
 
