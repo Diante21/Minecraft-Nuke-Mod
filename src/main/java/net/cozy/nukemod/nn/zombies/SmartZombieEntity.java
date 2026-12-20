@@ -4,22 +4,40 @@ package net.cozy.nukemod.nn.zombies;
 
 import net.cozy.nukemod.NukeMod;
 import net.cozy.nukemod.entities.ModEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
+
+import javax.annotation.Nullable;
+import java.util.Arrays;
 
 public class SmartZombieEntity extends Zombie {
 
     private static final ZombieBrainNet BRAIN = new ZombieBrainNet();
     private ZombieBrainNet.Behavior currentBehavior = ZombieBrainNet.Behavior.CHARGE;
+
+    private static final int ATTACK_INTERVAL = 20; // ticks between hits, same as vanilla
+    private static final int DECISION_INTERVAL = 5; // ticks between decisions, same as in training
+    private int attackCooldown = 0;
 
     public SmartZombieEntity(EntityType<? extends SmartZombieEntity> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -43,75 +61,152 @@ public class SmartZombieEntity extends Zombie {
         this.goalSelector.addGoal(2, new OpenDoorGoal(this, true));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 20.0f));
 
+        // Wander around while there is nobody to fight. With a target, the brain controls movement.
+        this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 1.0) {
+            @Override
+            public boolean canUse() {
+                return getTarget() == null && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return getTarget() == null && super.canContinueToUse();
+            }
+        });
+
         // Keeping vanilla targeting so its still finds players.
-        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers()); // hurting one angers the whole pack
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    // Sunlight doesn't burn them
     @Override
-    public void tick() {
-        super.tick();
+    protected boolean isSunSensitive() {
+        return false;
+    }
 
-        if (tickCount % 20 == 0) {
-            NukeMod.LOGGER.info("[SmartZombie] tick={} pos={}/{}/{}", tickCount,
-                    (int)getX(), (int)getY(), (int)getZ());
-            updateBehavior();
+    // Monsters normally refuse to spawn in bright places. SmartZombieSpawning decides that instead.
+    @Override
+    public float getWalkTargetValue(BlockPos pos, LevelReader level) {
+        return 0;
+    }
+
+    // A naturally spawned smart zombie brings a pack with it
+    @Nullable
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
+                                        @Nullable SpawnGroupData groupData, @Nullable CompoundTag tag) {
+        boolean leader = reason == MobSpawnType.NATURAL && !(groupData instanceof SmartZombieSpawning.PackMember);
+        SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, groupData, tag);
+        if (leader) {
+            SmartZombieSpawning.spawnPack(this, level, difficulty);
+        }
+        return result;
+    }
+
+    // Smart zombies drop the same loot as vanilla zombies
+    @Override
+    protected ResourceLocation getDefaultLootTable() {
+        return EntityType.ZOMBIE.getDefaultLootTable();
+    }
+
+    // Runs on the server only, so the client never makes its own (conflicting) decisions
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+
+        if (attackCooldown > 0) attackCooldown--;
+
+        LivingEntity target = getTarget();
+        setAggressive(target != null);
+        if (target == null) return;
+
+        if (tickCount % DECISION_INTERVAL == 0) {
+            updateBehavior(target);
         }
 
-        // Reissue navigation every tick so the zombie keeps moving toward the target
-        applyBehavior();
+        // Reissue navigation every tick so the zombie keeps moving relative to the target
+        applyBehavior(target);
+        tryAttack(target);
     }
 
     // Update the zombie's behavior based on the neural network's prediction
-    private void updateBehavior() {
-        Player player = level().getNearestPlayer(this, 20);
-        if (player == null) {
-            NukeMod.LOGGER.info("[SmartZombie] no player within 20 blocks");
+    private void updateBehavior(LivingEntity target) {
+        // The network was only trained on players, so just charge anything else (e.g. iron golems)
+        if (!(target instanceof Player player)) {
+            currentBehavior = ZombieBrainNet.Behavior.CHARGE;
             return;
         }
 
-        // Build input vectors for the neural network
-        double weapon = getWeaponCode(player);
-        double distance = this.distanceTo(player);
-        double zombieHp = getHealth();
-        double plaayerHp = player.getHealth();
-        double playerSprinting = player.isSprinting() ? 1 : 0;
+        double[] features = getFeatures(player);
+        currentBehavior = BRAIN.predict(features);
 
-        ZombieBrainNet.Behavior predicted = BRAIN.predict(weapon, distance, zombieHp, plaayerHp, playerSprinting);
-
-        NukeMod.LOGGER.info("[SmartZombie] weapon={} dist={} zHP={} pHP={} sprint={} -> {}",
-                weapon, String.format("%.1f", distance), zombieHp, plaayerHp, playerSprinting, predicted);
-
-        currentBehavior = predicted;
+        NukeMod.LOGGER.debug("[SmartZombie] features={} -> {}", Arrays.toString(features), currentBehavior);
     }
 
-    private void applyBehavior() {
-        Player player = level().getNearestPlayer(this, 20);
-        if (player == null) return;
+    // What the zombie "sees". Order and scaling must match FightSim.observe() in train_zombie_rl.py
+    private double[] getFeatures(Player player) {
+        double[] features = new double[ZombieBrainNet.INPUTS];
 
+        // One slot per weapon type: 0 = fist/other, 1 = sword, 2 = bow, 3 = axe/tool
+        features[getWeaponCode(player)] = 1;
+
+        Vec3 toZombie = position().subtract(player.position()).multiply(1, 0, 1).normalize();
+        Vec3 look = Vec3.directionFromRotation(0, player.getYRot());
+        boolean drawingBow = player.isUsingItem() && player.getUseItem().getItem() instanceof ProjectileWeaponItem;
+
+        features[4] = Math.min(this.distanceTo(player) / 16, 1.5);
+        features[5] = getHealth() / getMaxHealth();
+        features[6] = player.getHealth() / player.getMaxHealth();
+        features[7] = player.isSprinting() ? 1 : 0;
+        features[8] = player.getAttackStrengthScale(0);      // how charged the player's next hit is
+        features[9] = drawingBow ? 1 : 0;
+        features[10] = look.dot(toZombie) >= 0 ? 1 : -1;     // is the player facing the zombie?
+        features[11] = attackCooldown / (double) ATTACK_INTERVAL;
+        return features;
+    }
+
+    // Move the zombie according to the current behavior
+    private void applyBehavior(LivingEntity target) {
         switch (currentBehavior) {
 
             case RETREAT -> {
-                // Navigate to a point 8 blocks directly behind the zombie (away from player)
-                Vec3 away = position().subtract(player.position()).normalize().scale(8);
+                // Navigate to a point 8 blocks directly behind the zombie (away from the target)
+                Vec3 away = position().subtract(target.position()).normalize().scale(8);
                 Vec3 retreatTarget = position().add(away);
                 getNavigation().moveTo(retreatTarget.x, retreatTarget.y, retreatTarget.z, 1.4);
             }
 
-            case CHARGE -> getNavigation().moveTo(player, 1.4);
+            case CHARGE -> getNavigation().moveTo(target, 1.4);
 
             case CIRCLE_STRAFE -> {
-                // Navigate to a point perpendicular to the player, maintaining distance
-                Vec3 toPlayer = player.position().subtract(position());
-                Vec3 strafe = new Vec3(-toPlayer.z, 0, toPlayer.x).normalize().scale(4);
-                Vec3 strafeTarget = position().add(strafe);
-                getNavigation().moveTo(strafeTarget.x, strafeTarget.y, strafeTarget.z, 1.0);
+                // Weave diagonally towards the target (harder to hit), then circle once close.
+                // Must match the strafe move in train_zombie_rl.py
+                Vec3 toTarget = target.position().subtract(position()).multiply(1, 0, 1).normalize();
+                Vec3 side = new Vec3(-toTarget.z, 0, toTarget.x);
+                Vec3 direction = distanceTo(target) > 1.3
+                        ? side.scale(0.75).add(toTarget.scale(0.66))
+                        : side;
+                Vec3 strafeTarget = position().add(direction.scale(4));
+                getNavigation().moveTo(strafeTarget.x, strafeTarget.y, strafeTarget.z, 1.4);
             }
         }
     }
 
+    // Hit the target when it is in reach. This replaces the vanilla ZombieAttackGoal,
+    // which we skip because it would also take over movement.
+    private void tryAttack(LivingEntity target) {
+        if (currentBehavior == ZombieBrainNet.Behavior.RETREAT || attackCooldown > 0) return;
+
+        if (isWithinMeleeAttackRange(target) && getSensing().hasLineOfSight(target)) {
+            attackCooldown = ATTACK_INTERVAL;
+            swing(InteractionHand.MAIN_HAND);
+            doHurtTarget(target);
+        }
+    }
+
     // Simple encoding of player's weapon type for the neural network
-    private double getWeaponCode(Player player) {
+    private int getWeaponCode(Player player) {
         Item held = player.getMainHandItem().getItem();
 
         if (held instanceof SwordItem) return 1;

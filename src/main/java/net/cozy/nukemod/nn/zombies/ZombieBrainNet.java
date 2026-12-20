@@ -4,6 +4,9 @@ import com.google.gson.*;
 import net.cozy.nukemod.NukeMod;
 import net.minecraftforge.fml.loading.FMLPaths;
 import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class ZombieBrainNet {
 
@@ -11,13 +14,38 @@ public class ZombieBrainNet {
     private double[][] w0, w1, w2;
     private double[] b0, b1, b2;
 
+    // Number of features the network expects, see SmartZombieEntity.getFeatures()
+    public static final int INPUTS = 12;
+
     public enum Behavior { RETREAT, CHARGE, CIRCLE_STRAFE }
 
+    // Weights shipped inside the mod jar
+    private static final String BUNDLED_WEIGHTS = "/data/nukemod/brains/zombie_brain.json";
+
+    private boolean loaded = false;
+
     public ZombieBrainNet() {
-        // Load the weights and biases from the JSON file
-        try {
-            File file = FMLPaths.CONFIGDIR.get().resolve("zombie_brain.json").toFile();
-            JsonObject json = JsonParser.parseReader(new FileReader(file)).getAsJsonObject();
+        // A zombie_brain.json in the config folder overrides the bundled weights,
+        // so a newly trained network can be tried without rebuilding the mod.
+        Path override = FMLPaths.CONFIGDIR.get().resolve("zombie_brain.json");
+        if (Files.exists(override)) {
+            loaded = load(override.toString(), () -> Files.newInputStream(override));
+        }
+        if (!loaded) {
+            loaded = load("the mod jar", () -> ZombieBrainNet.class.getResourceAsStream(BUNDLED_WEIGHTS));
+        }
+        if (!loaded) {
+            NukeMod.LOGGER.error("[ZombieBrain] No usable weights found, smart zombies will always charge");
+        }
+    }
+
+    private interface StreamSource {
+        InputStream open() throws IOException;
+    }
+
+    private boolean load(String name, StreamSource source) {
+        try (Reader reader = new InputStreamReader(source.open(), StandardCharsets.UTF_8)) {
+            JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
 
             w0 = parseMatrix(json, "net.0.weight");
             b0 = parseVector(json, "net.0.bias");
@@ -25,34 +53,45 @@ public class ZombieBrainNet {
             b1 = parseVector(json, "net.2.bias");
             w2 = parseMatrix(json, "net.4.weight");
             b2 = parseVector(json, "net.4.bias");
+            checkShape();
 
-
-            System.out.println("[ZombieBrain] Weights loaded successfully!");
-            NukeMod.LOGGER.info("[ZombieBrain] Weights loaded successfully from {}", file.getAbsolutePath());
-
-
+            NukeMod.LOGGER.info("[ZombieBrain] Weights loaded successfully from {}", name);
+            return true;
         } catch (Exception e) {
-            e.printStackTrace();
-            // Fallback: zero weights matching network shape (5 -> 16 -> 16 -> 3)
-            NukeMod.LOGGER.atDebug().log();
-            System.out.println("[ZombieBrain] ERROR loading weights: " + e.getMessage());
+            NukeMod.LOGGER.error("[ZombieBrain] Could not load weights from {}", name, e);
+            return false;
         }
     }
 
     // Forward pass through the network to decide behavior
-    public Behavior predict (double weapon, double distance, double zombieHealth, double playerHealth, double playerSprinting){
+    public Behavior predict(double[] features) {
+        if (!loaded) return Behavior.CHARGE;
 
-        double[] x = {weapon, distance, zombieHealth, playerHealth, playerSprinting};
-        double[] h0 = relu(linearLayer(x, w0, b0));
+        double[] h0 = relu(linearLayer(features, w0, b0));
         double[] h1 = relu(linearLayer(h0, w1, b1));
         double[] out = linearLayer(h1, w2, b2);
-
-        NukeMod.LOGGER.info("NN output: {}, {}, {}", out[0], out[1], out[2]);
 
         return Behavior.values()[argmax(out)];
     }
 
+    // Weights from an older network (different number of inputs) must not be used
+    private void checkShape() {
+        checkLayer(w0, b0, INPUTS);
+        checkLayer(w1, b1, w0.length);
+        checkLayer(w2, b2, w1.length);
+        if (w2.length != Behavior.values().length) {
+            throw new IllegalArgumentException("expected " + Behavior.values().length + " outputs, got " + w2.length);
+        }
+    }
 
+    private static void checkLayer(double[][] w, double[] b, int inputs) {
+        if (w.length != b.length) throw new IllegalArgumentException("weight and bias sizes differ");
+        for (double[] row : w) {
+            if (row.length != inputs) {
+                throw new IllegalArgumentException("expected " + inputs + " inputs, got " + row.length);
+            }
+        }
+    }
 
     private double[] linearLayer(double[] x, double[][] w, double[] b) {
         double[] out = new double[w.length];

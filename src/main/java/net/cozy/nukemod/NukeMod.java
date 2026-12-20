@@ -10,6 +10,8 @@ import net.cozy.nukemod.item.UraniumCreativeModeTab;
 import net.cozy.nukemod.item.UraniumItems;
 import net.cozy.nukemod.sounds.ModSounds;
 import net.cozy.nukemod.textures.NukeModParticles;
+import net.cozy.nukemod.wasteland.WastelandBiomeModifier;
+import net.cozy.nukemod.wasteland.WastelandWorldgen;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -56,6 +58,9 @@ public class NukeMod
         ModSounds.register(modEventBus);
 
         ModEntities.register(modEventBus);
+
+        WastelandBiomeModifier.register(modEventBus);
+        WastelandWorldgen.register(modEventBus);
 
         modEventBus.addListener(this::registerAttributes);
 

@@ -16,5 +16,7 @@
 
   "item.nukemod.plutonium_ingot": "Plutonium Ingot",
 
+  "entity.nukemod.smart_zombie": "Smart Zombie",
+
   "tooltip.nukemod.radioactive_uranium_ore": "This block emits radiation. Prolonged exposure may cause harm."
 }

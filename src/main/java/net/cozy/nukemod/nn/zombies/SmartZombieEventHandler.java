@@ -1,9 +1,12 @@
 package net.cozy.nukemod.nn.zombies;
 
 import net.cozy.nukemod.NukeMod;
-import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.eventbus.api.Event;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.event.entity.living.MobSpawnEvent;
@@ -13,22 +16,33 @@ public class SmartZombieEventHandler {
 
     @SubscribeEvent
     public static void onEntitySpawn(MobSpawnEvent.FinalizeSpawn event) {
-        if (event.getEntity() instanceof Zombie && !(event.getEntity() instanceof SmartZombieEntity)) {
-            // Replace the default zombie with our smart zombie
-            Level level = event.getEntity().level();
+        Mob original = event.getEntity();
 
-            SmartZombieEntity smart = new SmartZombieEntity(level);
-            smart.moveTo(event.getX(), event.getY(), event.getZ(), event.getEntity().getYRot(), event.getEntity().getXRot());
-            level.addFreshEntity(smart);
+        // Only replace plain zombies. Husks, drowned, zombie villagers etc. are left alone.
+        if (original.getType() != EntityType.ZOMBIE) return;
 
-            // Cancel the vanilla zombie spawn and add our smart zombie to the world
-            event.setResult(Event.Result.DENY);
+        // Leave "/summon minecraft:zombie" alone so a vanilla zombie can still be created on purpose
+        if (event.getSpawnType() == MobSpawnType.COMMAND) return;
 
-            NukeMod.LOGGER.info("A Smart Zombie has spawned at {}", event.getEntity().blockPosition());
-        }
+        ServerLevelAccessor level = event.getLevel();
 
+        SmartZombieEntity smart = new SmartZombieEntity(level.getLevel());
+        smart.moveTo(event.getX(), event.getY(), event.getZ(), original.getYRot(), original.getXRot());
+
+        // Give the smart zombie the usual spawn setup (random armor, baby chance, etc.)
+        // Vanilla zombies already spawn in groups, so these must not each bring a pack as well.
+        SpawnGroupData groupData = event.getSpawnType() == MobSpawnType.NATURAL
+                ? new SmartZombieSpawning.PackMember(level.getRandom())
+                : event.getSpawnData();
+        ForgeEventFactory.onFinalizeSpawn(smart, level, event.getDifficulty(), event.getSpawnType(),
+                groupData, event.getSpawnTag());
+
+        // Skip the vanilla zombie's setup and stop it from entering the world
+        event.setCanceled(true);
+        event.setSpawnCancelled(true);
+
+        level.addFreshEntityWithPassengers(smart);
+
+        NukeMod.LOGGER.debug("A Smart Zombie has spawned at {}", smart.blockPosition());
     }
-
-
-
 }
