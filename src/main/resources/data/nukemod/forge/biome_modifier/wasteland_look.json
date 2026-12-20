@@ -1,0 +1,11 @@
+{
+  "type": "nukemod:wasteland",
+  "biomes": "#minecraft:is_overworld",
+  "sky": "#D9772B",
+  "fog": "#C98A4B",
+  "water": "#4CFF1A",
+  "water_fog": "#2E8F14",
+  "grass": "#8F7A48",
+  "foliage": "#80592B",
+  "ash": 0.00625
+}

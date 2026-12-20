@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "nukemod:scorched_ground",
+    "nukemod:dead_bushes"
+  ],
+  "step": "top_layer_modification"
+}

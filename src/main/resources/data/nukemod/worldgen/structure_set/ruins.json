@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "nukemod:ruined_city",
+      "weight": 5
+    },
+    {
+      "structure": "nukemod:ruined_neighborhood",
+      "weight": 4
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 22,
+    "separation": 15,
+    "salt": 77123451,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 10
+    }
+  }
+}
