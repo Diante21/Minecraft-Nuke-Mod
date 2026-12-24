@@ -1,0 +1,14 @@
+{
+  "type": "nukemod:wasteland",
+  "biomes": "nukemod:burned_forest",
+  "sky": "#8E4A30",
+  "fog": "#75594A",
+  "water": "#4CFF1A",
+  "water_fog": "#2E8F14",
+  "grass": "#8F7A48",
+  "foliage": "#80592B",
+  "ash": 0.03,
+  "particle": {
+    "type": "minecraft:white_ash"
+  }
+}

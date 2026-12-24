@@ -3,7 +3,10 @@
   "biomes": "#minecraft:is_overworld",
   "features": [
     "nukemod:scorched_ground",
-    "nukemod:dead_bushes"
+    "nukemod:dead_bushes",
+    "nukemod:wild_razorgrain",
+    "nukemod:wild_tatos",
+    "nukemod:wild_mutfruit"
   ],
   "step": "top_layer_modification"
 }

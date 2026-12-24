@@ -1,0 +1,59 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "nukemod:block/irradiated_deepslate",
+        "weight": 3
+      },
+      {
+        "model": "nukemod:block/irradiated_deepslate",
+        "weight": 3,
+        "y": 90
+      },
+      {
+        "model": "nukemod:block/irradiated_deepslate",
+        "weight": 3,
+        "y": 180
+      },
+      {
+        "model": "nukemod:block/irradiated_deepslate",
+        "weight": 3,
+        "y": 270
+      },
+      {
+        "model": "nukemod:block/irradiated_deepslate_1",
+        "weight": 2
+      },
+      {
+        "model": "nukemod:block/irradiated_deepslate_1",
+        "weight": 2,
+        "y": 90
+      },
+      {
+        "model": "nukemod:block/irradiated_deepslate_1",
+        "weight": 2,
+        "y": 180
+      },
+      {
+        "model": "nukemod:block/irradiated_deepslate_1",
+        "weight": 2,
+        "y": 270
+      },
+      {
+        "model": "nukemod:block/irradiated_deepslate_2"
+      },
+      {
+        "model": "nukemod:block/irradiated_deepslate_2",
+        "y": 90
+      },
+      {
+        "model": "nukemod:block/irradiated_deepslate_2",
+        "y": 180
+      },
+      {
+        "model": "nukemod:block/irradiated_deepslate_2",
+        "y": 270
+      }
+    ]
+  }
+}

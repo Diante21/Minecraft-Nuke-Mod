@@ -1,0 +1,54 @@
+{
+  "structures": [
+    {
+      "structure": "nukemod:vault",
+      "weight": 5
+    },
+    {
+      "structure": "nukemod:raider_camp",
+      "weight": 4
+    },
+    {
+      "structure": "nukemod:radio_tower",
+      "weight": 2
+    },
+    {
+      "structure": "nukemod:crashed_plane",
+      "weight": 3
+    },
+    {
+      "structure": "nukemod:diner",
+      "weight": 3
+    },
+    {
+      "structure": "nukemod:broken_highway",
+      "weight": 3
+    },
+    {
+      "structure": "nukemod:military_base",
+      "weight": 5
+    },
+    {
+      "structure": "nukemod:power_plant",
+      "weight": 4
+    },
+    {
+      "structure": "nukemod:train_wreck",
+      "weight": 4
+    },
+    {
+      "structure": "nukemod:motel",
+      "weight": 4
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 8,
+    "separation": 4,
+    "salt": 90417263,
+    "exclusion_zone": {
+      "other_set": "nukemod:ruins",
+      "chunk_count": 8
+    }
+  }
+}

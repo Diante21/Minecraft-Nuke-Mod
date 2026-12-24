@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "nukemod:tato"
+  },
+  "result": "nukemod:baked_tato",
+  "experience": 0.35,
+  "cookingtime": 200
+}

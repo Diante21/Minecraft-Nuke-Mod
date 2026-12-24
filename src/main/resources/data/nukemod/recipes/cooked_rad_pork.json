@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "nukemod:rad_pork"
+  },
+  "result": "nukemod:cooked_rad_pork",
+  "experience": 0.35,
+  "cookingtime": 200
+}

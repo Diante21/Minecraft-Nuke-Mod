@@ -37,12 +37,42 @@ public class Config
             .comment("A list of items to log on common setup.")
             .defineListAllowEmpty("items", List.of("minecraft:iron_ingot"), Config::validateItemName);
 
+    private static final ForgeConfigSpec.BooleanValue RADIATION_ENABLED = BUILDER
+            .comment("Whether players build up radiation in survival")
+            .define("radiation.enabled", true);
+
+    private static final ForgeConfigSpec.DoubleValue RADIATION_RATE = BUILDER
+            .comment("How fast radiation builds up. 1 is normal, 0.5 is half as fast, 2 is twice as fast")
+            .defineInRange("radiation.rate", 1.0, 0.0, 10.0);
+
+    private static final ForgeConfigSpec.DoubleValue NORMAL_ANIMAL_CHANCE = BUILDER
+            .comment("Chance that a herd of cows, sheep, pigs or chickens spawns normal instead of mutated")
+            .defineInRange("animals.normalChance", 0.06, 0.0, 1.0);
+
+    private static final ForgeConfigSpec.BooleanValue REACTOR_MELTDOWN = BUILDER
+            .comment("Whether a breeder reactor explodes when it runs out of water. If not, it only loses the batch")
+            .define("reactor.meltdown", true);
+
+    private static final ForgeConfigSpec.BooleanValue STORMS_ENABLED = BUILDER
+            .comment("Whether rad storms come by themselves. The /radstorm command always works")
+            .define("storm.enabled", true);
+
+    private static final ForgeConfigSpec.DoubleValue STORM_DAYS = BUILDER
+            .comment("Average number of Minecraft days between rad storms")
+            .defineInRange("storm.days", 3.0, 0.05, 1000.0);
+
     static final ForgeConfigSpec SPEC = BUILDER.build();
 
     public static boolean logDirtBlock;
     public static int magicNumber;
     public static String magicNumberIntroduction;
     public static Set<Item> items;
+    public static boolean radiationEnabled = true;
+    public static double radiationRate = 1.0;
+    public static double normalAnimalChance = 0.06;
+    public static boolean reactorMeltdown = true;
+    public static boolean stormsEnabled = true;
+    public static double stormDays = 3;
 
     private static boolean validateItemName(final Object obj)
     {
@@ -55,6 +85,12 @@ public class Config
         logDirtBlock = LOG_DIRT_BLOCK.get();
         magicNumber = MAGIC_NUMBER.get();
         magicNumberIntroduction = MAGIC_NUMBER_INTRODUCTION.get();
+        radiationEnabled = RADIATION_ENABLED.get();
+        radiationRate = RADIATION_RATE.get();
+        normalAnimalChance = NORMAL_ANIMAL_CHANCE.get();
+        reactorMeltdown = REACTOR_MELTDOWN.get();
+        stormsEnabled = STORMS_ENABLED.get();
+        stormDays = STORM_DAYS.get();
 
         // convert the list of strings into a set of items
         items = ITEM_STRINGS.get().stream()

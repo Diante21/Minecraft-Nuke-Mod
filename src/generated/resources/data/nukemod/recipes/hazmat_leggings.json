@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:leather_leggings"
+    },
+    "L": {
+      "item": "nukemod:lead_ingot"
+    }
+  },
+  "pattern": [
+    " L ",
+    "LAL",
+    " L "
+  ],
+  "result": {
+    "item": "nukemod:hazmat_leggings"
+  },
+  "show_notification": true
+}

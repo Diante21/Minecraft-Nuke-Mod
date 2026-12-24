@@ -1,0 +1,11 @@
+{
+  "type": "nukemod:wasteland",
+  "biomes": "nukemod:glassed_desert",
+  "sky": "#D8B45A",
+  "fog": "#DCC27A",
+  "water": "#4CFF1A",
+  "water_fog": "#2E8F14",
+  "grass": "#8F7A48",
+  "foliage": "#80592B",
+  "ash": 0.002
+}

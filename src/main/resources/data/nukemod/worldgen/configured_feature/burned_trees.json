@@ -1,0 +1,7 @@
+{
+  "type": "nukemod:dead_tree",
+  "config": {
+    "log": "nukemod:charred_log",
+    "source": "nukemod:burned_trees"
+  }
+}

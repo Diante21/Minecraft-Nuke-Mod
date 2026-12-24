@@ -64,18 +64,32 @@ public final class CitySpawn {
         StructureStart start = level.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(city.value());
         if (start == null) return null;
 
-        BlockPos center = start.getBoundingBox().getCenter();
         BlockPos best = null;
+        int bestScore = -1;
         for (StructurePiece piece : start.getPieces()) {
-            if (!(piece instanceof RuinPiece ruin) || ruin.kind != RuinPiece.Kind.CROSSING) continue;
-            BoundingBox box = ruin.getBoundingBox();
-            BlockPos pos = new BlockPos(box.getCenter().getX(), box.minY() + 1, box.getCenter().getZ());
-            if (best == null || flatDistance(pos, center) < flatDistance(best, center)) best = pos;
+            if (!(piece instanceof RuinPiece crossing) || crossing.kind != RuinPiece.Kind.CROSSING) continue;
+            int score = scoreView(start, crossing);
+            if (score > bestScore) {
+                bestScore = score;
+                BlockPos center = crossing.getBoundingBox().getCenter();
+                best = new BlockPos(center.getX(), crossing.getBoundingBox().minY() + 1, center.getZ());
+            }
         }
         return best;
     }
 
-    private static double flatDistance(BlockPos a, BlockPos b) {
-        return Math.hypot(a.getX() - b.getX(), a.getZ() - b.getZ());
+    // Prefers tall buildings around the crossing, most of all to the south, where new players look
+    private static int scoreView(StructureStart start, RuinPiece crossing) {
+        BlockPos center = crossing.getBoundingBox().getCenter();
+        int score = 0;
+        for (StructurePiece piece : start.getPieces()) {
+            if (!(piece instanceof RuinPiece lot) || lot.kind.ordinal() >= RuinPiece.Kind.ROAD_X.ordinal()) continue;
+            BoundingBox box = lot.getBoundingBox();
+            int dx = box.getCenter().getX() - center.getX();
+            int dz = box.getCenter().getZ() - center.getZ();
+            if (Math.abs(dx) > RuinsStructure.LOT || Math.abs(dz) > RuinsStructure.LOT * 2) continue;
+            score += box.getYSpan() * (dz > 0 ? 3 : 1);
+        }
+        return score;
     }
 }

@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "nukemod:toxic_swamp",
+  "features": [
+    "nukemod:giant_glowing_mushrooms",
+    "nukemod:swamp_mushrooms"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,9 @@
+{
+  "feature": "nukemod:crater",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 35
+    }
+  ]
+}

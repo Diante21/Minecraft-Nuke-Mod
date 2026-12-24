@@ -1,0 +1,118 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#rock"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#rock"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#rock"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#rock"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#rock"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#rock"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "forge_data": {
+            "ambient_occlusion": false,
+            "block_light": 9,
+            "sky_light": 9
+          },
+          "texture": "#veins"
+        },
+        "east": {
+          "cullface": "east",
+          "forge_data": {
+            "ambient_occlusion": false,
+            "block_light": 9,
+            "sky_light": 9
+          },
+          "texture": "#veins"
+        },
+        "north": {
+          "cullface": "north",
+          "forge_data": {
+            "ambient_occlusion": false,
+            "block_light": 9,
+            "sky_light": 9
+          },
+          "texture": "#veins"
+        },
+        "south": {
+          "cullface": "south",
+          "forge_data": {
+            "ambient_occlusion": false,
+            "block_light": 9,
+            "sky_light": 9
+          },
+          "texture": "#veins"
+        },
+        "up": {
+          "cullface": "up",
+          "forge_data": {
+            "ambient_occlusion": false,
+            "block_light": 9,
+            "sky_light": 9
+          },
+          "texture": "#veins"
+        },
+        "west": {
+          "cullface": "west",
+          "forge_data": {
+            "ambient_occlusion": false,
+            "block_light": 9,
+            "sky_light": 9
+          },
+          "texture": "#veins"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "shade": false,
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "minecraft:block/deepslate",
+    "rock": "minecraft:block/deepslate",
+    "veins": "nukemod:block/irradiated_veins_0"
+  }
+}

@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.cozy.nukemod.NukeMod;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.biome.AmbientParticleSettings;
 import net.minecraft.world.level.biome.Biome;
@@ -22,7 +23,8 @@ import net.minecraftforge.registries.RegistryObject;
  * The colors are set in data/nukemod/forge/biome_modifier/wasteland_look.json.
  */
 public record WastelandBiomeModifier(HolderSet<Biome> biomes, int sky, int fog, int water, int waterFog,
-                                     int grass, int foliage, float ash) implements BiomeModifier {
+                                     int grass, int foliage, float ash,
+                                     ParticleOptions particle) implements BiomeModifier {
 
     // Colors are written as "#RRGGBB" in the JSON file
     private static final Codec<Integer> COLOR = Codec.STRING.comapFlatMap(text -> {
@@ -44,7 +46,8 @@ public record WastelandBiomeModifier(HolderSet<Biome> biomes, int sky, int fog, 
                     COLOR.fieldOf("water_fog").forGetter(WastelandBiomeModifier::waterFog),
                     COLOR.fieldOf("grass").forGetter(WastelandBiomeModifier::grass),
                     COLOR.fieldOf("foliage").forGetter(WastelandBiomeModifier::foliage),
-                    Codec.floatRange(0, 1).fieldOf("ash").forGetter(WastelandBiomeModifier::ash)
+                    Codec.floatRange(0, 1).fieldOf("ash").forGetter(WastelandBiomeModifier::ash),
+                    ParticleTypes.CODEC.optionalFieldOf("particle", ParticleTypes.ASH).forGetter(WastelandBiomeModifier::particle)
             ).apply(instance, WastelandBiomeModifier::new)));
 
     public static void register(IEventBus eventBus) {
@@ -64,7 +67,7 @@ public record WastelandBiomeModifier(HolderSet<Biome> biomes, int sky, int fog, 
                 .grassColorModifier(BiomeSpecialEffects.GrassColorModifier.NONE)
                 .foliageColorOverride(foliage);
         if (ash > 0) {
-            effects.ambientParticle(new AmbientParticleSettings(ParticleTypes.ASH, ash));
+            effects.ambientParticle(new AmbientParticleSettings(particle, ash));
         }
     }
 

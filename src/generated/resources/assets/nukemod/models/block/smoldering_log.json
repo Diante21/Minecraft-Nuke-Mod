@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "nukemod:block/smoldering_log_top",
+    "side": "nukemod:block/smoldering_log"
+  }
+}

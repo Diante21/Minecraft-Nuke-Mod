@@ -1,3 +1,12 @@
-// 1.20.1	2026-03-12T22:27:15.3571904	Tags for minecraft:block mod id nukemod
-455a79e1a94053eaf69dfd319430e3d04585ca3a data/minecraft/tags/blocks/mineable/pickaxe.json
+// 1.20.1	2026-12-23T21:27:39.6067727	Tags for minecraft:block mod id nukemod
+29853152f381cc71fdb1c4a55a34a180b48955e0 data/minecraft/tags/blocks/crops.json
+4fb29a685082ecaf4f0d75f24dd50c71064caa00 data/minecraft/tags/blocks/logs.json
+edc2138fd2f5a8efd558087de3f6b4ca3e672af3 data/minecraft/tags/blocks/maintains_farmland.json
+93440cd21fe454e431a17a29008167d015410423 data/minecraft/tags/blocks/mineable/axe.json
+0628fe5dd62914e31f071427e2a1b7d9a2ae1008 data/minecraft/tags/blocks/mineable/pickaxe.json
+4ddda5d38669fd36aedabfbdaf8393717a20da63 data/minecraft/tags/blocks/mineable/shovel.json
+5dd7dffd1c295dfe0f1cd461ab586fe056300ffa data/minecraft/tags/blocks/mushroom_grow_block.json
 455a79e1a94053eaf69dfd319430e3d04585ca3a data/minecraft/tags/blocks/needs_diamond_tool.json
+4b873cc678bde016814d4eb35e206877b206d5f8 data/minecraft/tags/blocks/needs_iron_tool.json
+887095e91d12f876bf96bd7422a14e21f08259f7 data/minecraft/tags/blocks/sword_efficient.json
+74ba8f1f20232d0032592e3a4cb76dec6c6c3898 data/minecraft/tags/blocks/wooden_fences.json

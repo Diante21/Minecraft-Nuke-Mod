@@ -2,8 +2,14 @@
 
 package net.cozy.nukemod.nn.zombies;
 
+import net.cozy.nukemod.wasteland.storm.RadStorm;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.cozy.nukemod.NukeMod;
 import net.cozy.nukemod.entities.ModEntities;
+import net.cozy.nukemod.settlers.Survivor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -29,6 +35,7 @@ import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
+import java.util.UUID;
 
 public class SmartZombieEntity extends Zombie {
 
@@ -38,6 +45,11 @@ public class SmartZombieEntity extends Zombie {
     private static final int ATTACK_INTERVAL = 20; // ticks between hits, same as vanilla
     private static final int DECISION_INTERVAL = 5; // ticks between decisions, same as in training
     private int attackCooldown = 0;
+
+    private static final AttributeModifier STORM_SENSES = new AttributeModifier(
+            UUID.fromString("8f1c2b7e-3d64-4a58-9b0e-5c7a1d2e6f30"), "Rad storm senses", 1, AttributeModifier.Operation.MULTIPLY_BASE);
+    private static final AttributeModifier STORM_SPEED = new AttributeModifier(
+            UUID.fromString("2a9d4e61-7b3f-4c85-8e12-f06b5d3c9a47"), "Rad storm speed", 0.15, AttributeModifier.Operation.MULTIPLY_BASE);
 
     public SmartZombieEntity(EntityType<? extends SmartZombieEntity> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -76,7 +88,15 @@ public class SmartZombieEntity extends Zombie {
 
         // Keeping vanilla targeting so its still finds players.
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers()); // hurting one angers the whole pack
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true) {
+            // The range is normally fixed when the goal is made, but storms change it
+            @Override
+            protected void findTarget() {
+                targetConditions.range(getFollowDistance());
+                super.findTarget();
+            }
+        });
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Survivor.class, true)); // players come first
     }
 
     // Sunlight doesn't burn them
@@ -117,6 +137,8 @@ public class SmartZombieEntity extends Zombie {
 
         if (attackCooldown > 0) attackCooldown--;
 
+        if (tickCount % 20 == 0) feelStorm();
+
         LivingEntity target = getTarget();
         setAggressive(target != null);
         if (target == null) return;
@@ -130,6 +152,20 @@ public class SmartZombieEntity extends Zombie {
         tryAttack(target);
     }
 
+    // Rad storms make them bolder: they notice players from twice as far and run faster
+    private void feelStorm() {
+        boolean storm = RadStorm.isRaging(level());
+        setModifier(Attributes.FOLLOW_RANGE, STORM_SENSES, storm);
+        setModifier(Attributes.MOVEMENT_SPEED, STORM_SPEED, storm);
+    }
+
+    private void setModifier(Attribute attribute, AttributeModifier modifier, boolean active) {
+        AttributeInstance instance = getAttribute(attribute);
+        if (instance == null || instance.hasModifier(modifier) == active) return;
+        if (active) instance.addTransientModifier(modifier);
+        else instance.removeModifier(modifier);
+    }
+
     // Update the zombie's behavior based on the neural network's prediction
     private void updateBehavior(LivingEntity target) {
         // The network was only trained on players, so just charge anything else (e.g. iron golems)
@@ -140,6 +176,10 @@ public class SmartZombieEntity extends Zombie {
 
         double[] features = getFeatures(player);
         currentBehavior = BRAIN.predict(features);
+        // Nor do they back off in a storm
+        if (currentBehavior == ZombieBrainNet.Behavior.RETREAT && RadStorm.isRaging(level())) {
+            currentBehavior = ZombieBrainNet.Behavior.CHARGE;
+        }
 
         NukeMod.LOGGER.debug("[SmartZombie] features={} -> {}", Arrays.toString(features), currentBehavior);
     }

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "item": "nukemod:scrap_metal"
+    },
+    "T": {
+      "item": "nukemod:dreadclaw_talon"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "SLS"
+  ],
+  "result": {
+    "item": "nukemod:dreadclaw_gauntlet"
+  },
+  "show_notification": true
+}

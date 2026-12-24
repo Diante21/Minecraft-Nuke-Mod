@@ -1,0 +1,14 @@
+{
+  "type": "nukemod:wasteland",
+  "biomes": "nukemod:toxic_swamp",
+  "sky": "#93A03C",
+  "fog": "#7F9142",
+  "water": "#8CFF00",
+  "water_fog": "#4E8F0A",
+  "grass": "#8F7A48",
+  "foliage": "#80592B",
+  "ash": 0.004,
+  "particle": {
+    "type": "minecraft:warped_spore"
+  }
+}

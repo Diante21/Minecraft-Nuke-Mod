@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:diamond_helmet"
+    },
+    "L": {
+      "item": "nukemod:lead_ingot"
+    },
+    "T": {
+      "item": "nukemod:trinitite_shard"
+    }
+  },
+  "pattern": [
+    "TLT",
+    "TAT",
+    "TLT"
+  ],
+  "result": {
+    "item": "nukemod:trinitite_helmet"
+  },
+  "show_notification": true
+}

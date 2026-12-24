@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "nukemod:block/breeder_reactor_front_hot",
+    "side": "nukemod:block/breeder_reactor_side",
+    "top": "nukemod:block/breeder_reactor_top"
+  }
+}

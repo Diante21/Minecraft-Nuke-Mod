@@ -1,0 +1,13 @@
+{
+  "type": "nukemod:landmark",
+  "biomes": "#nukemod:has_structure/ruins",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "kind": "settlement"
+}

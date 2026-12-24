@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "nukemod:rad_beef"
+  },
+  "result": "nukemod:cooked_rad_beef",
+  "experience": 0.35,
+  "cookingtime": 100
+}

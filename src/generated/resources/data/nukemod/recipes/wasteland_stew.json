@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nukemod:glowing_mushroom"
+    },
+    {
+      "item": "nukemod:tato"
+    },
+    {
+      "item": "nukemod:razorgrain"
+    },
+    {
+      "item": "nukemod:mutfruit"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "nukemod:wasteland_stew"
+  }
+}

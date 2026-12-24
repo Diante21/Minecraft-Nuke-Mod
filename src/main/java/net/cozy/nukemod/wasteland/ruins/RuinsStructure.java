@@ -4,9 +4,9 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.cozy.nukemod.wasteland.WastelandWorldgen;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
@@ -52,6 +52,7 @@ public class RuinsStructure extends Structure {
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+        if (!mayFitBiome(context)) return Optional.empty();
         // 7 is the most that fits: Minecraft only looks for structures up to 8 chunks away
         int size = layout == Layout.CITY ? 6 + context.random().nextInt(2) : 3 + context.random().nextInt(2);
         int smallest = layout == Layout.CITY ? 5 : 3;
@@ -62,15 +63,28 @@ public class RuinsStructure extends Structure {
         return Optional.empty();
     }
 
+    // Minecraft checks the biome afterwards, but measuring the land is slow and this is not
+    private static boolean mayFitBiome(GenerationContext context) {
+        int x = QuartPos.fromBlock(context.chunkPos().getMiddleBlockX());
+        int z = QuartPos.fromBlock(context.chunkPos().getMiddleBlockZ());
+        int top = QuartPos.fromBlock(context.heightAccessor().getMaxBuildHeight());
+        for (int y = QuartPos.fromBlock(context.chunkGenerator().getSeaLevel()); y <= top; y++) {
+            if (context.validBiome().test(context.biomeSource().getNoiseBiome(x, y, z, context.randomState().sampler()))) return true;
+        }
+        return false;
+    }
+
     private Optional<GenerationStub> findSite(GenerationContext context, int size) {
         int half = (size * PITCH + ROAD) / 2;
         int minX = context.chunkPos().getMiddleBlockX() - half;
         int minZ = context.chunkPos().getMiddleBlockZ() - half;
 
         int[][] heights = new int[size][size];
+        int wet = 0;
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
-                heights[i][j] = groundHeight(context, lotStart(minX, i) + LOT / 2, lotStart(minZ, j) + LOT / 2);
+                heights[i][j] = LandmarkStructure.groundHeight(context, lotStart(minX, i) + LOT / 2, lotStart(minZ, j) + LOT / 2);
+                if (heights[i][j] <= 0 && ++wet > size * size * (1 - MIN_USABLE)) return Optional.empty();
             }
         }
 
@@ -92,7 +106,7 @@ public class RuinsStructure extends Structure {
         // The corners have to fit too, or the edge of town hangs over a lake or cuts into a hill
         for (int i = 0; i <= size; i++) {
             for (int j = 0; j <= size; j++) {
-                int corner = groundHeight(context, minX + i * PITCH + ROAD / 2, minZ + j * PITCH + ROAD / 2);
+                int corner = LandmarkStructure.groundHeight(context, minX + i * PITCH + ROAD / 2, minZ + j * PITCH + ROAD / 2);
                 if (isLevel(corner, ground, i > 0 && j > 0 && i < size && j < size)) continue;
                 for (int[] lot : new int[][]{{i - 1, j - 1}, {i, j - 1}, {i - 1, j}, {i, j}}) {
                     if (isUsed(used, lot[0], lot[1])) {
@@ -110,15 +124,6 @@ public class RuinsStructure extends Structure {
 
     private static boolean isLevel(int height, int ground, boolean inside) {
         return height > 0 && height >= ground - MAX_SLOPE && height <= ground + (inside ? MAX_DIG : MAX_SLOPE);
-    }
-
-    // Height of the top ground block, or -1 if it is under water
-    private static int groundHeight(GenerationContext context, int x, int z) {
-        int surface = context.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG,
-                context.heightAccessor(), context.randomState());
-        int floor = context.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG,
-                context.heightAccessor(), context.randomState());
-        return floor < surface ? -1 : surface;
     }
 
     private static int lotStart(int min, int index) {
@@ -159,6 +164,11 @@ public class RuinsStructure extends Structure {
                 }
             }
         }
+
+        // Last, as they cut through the streets above them
+        MetroPlan metro = new MetroPlan(builder, random, used, minX, ground, minZ);
+        if (layout == Layout.CITY) metro.addPieces();
+        new SewerPlan(builder, random, used, minX, ground, minZ, metro).addPieces();
     }
 
     private static boolean isUsed(boolean[][] used, int i, int j) {

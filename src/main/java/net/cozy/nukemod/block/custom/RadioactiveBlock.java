@@ -33,7 +33,11 @@ public class RadioactiveBlock extends Block {
             return;
         }
 
-        // Mild radiation sickness. Tune these numbers later.
+        // Players near this block take in rads through net.cozy.nukemod.radiation.Radiation.
+        // Other mobs still get mild sickness from standing on it.
+        if (entity instanceof Player) {
+            return;
+        }
         RadiationHelper.irradiateFromBlock(
                 level,
                 pos,
@@ -76,7 +80,7 @@ public class RadioactiveBlock extends Block {
                     pos.getZ() + 0.5,
                     ModSounds.GEIGER_TICK.get(),
                     SoundSource.BLOCKS,
-                    0.6f,
+                    0.35f,
                     0.9f + (random.nextFloat() * 0.2f),
                     false
             );

@@ -27,10 +27,10 @@ public class UraniumItems {
             () -> new ChiselItem(new Item.Properties().durability(32)));
 
     public static final RegistryObject<Item> URANIUM_SWORD = ITEMS.register("uranium_sword",
-            () -> new UraniumSwordItem(TieredItemTiers.URANIUM, 3, -2.4f, new Item.Properties().durability(250)));
+            () -> new UraniumSwordItem(TieredItemTiers.URANIUM, 3, -2.4f, new Item.Properties()));
 
     public static final RegistryObject<Item> URANIUM_AXE = ITEMS.register("uranium_axe",
-            () -> new AxeItem(TieredItemTiers.URANIUM, 5.0f, -3.0f, new Item.Properties().durability(250)));
+            () -> new AxeItem(TieredItemTiers.URANIUM, 5.0f, -3.0f, new Item.Properties()));
 
     public static final RegistryObject<Item> URANIUM_SHOVEL = ITEMS.register("uranium_shovel",
             () -> new ShovelItem(TieredItemTiers.URANIUM, 1.5f, -3.0f, new Item.Properties()));

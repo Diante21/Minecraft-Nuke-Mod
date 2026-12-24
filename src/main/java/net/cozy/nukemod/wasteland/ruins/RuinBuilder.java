@@ -2,6 +2,7 @@ package net.cozy.nukemod.wasteland.ruins;
 
 import net.cozy.nukemod.NukeMod;
 import net.cozy.nukemod.block.UraniumBlocks;
+import net.cozy.nukemod.materials.WastelandMaterials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -14,24 +15,19 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ChestBlock;
-import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.WallBlock;
-import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
  * Draws one {@link RuinPiece}. Positions are local to the piece: x and z start at a corner, the
  * front of a lot is at z = 0, and y = 0 is the ground layer.
  */
-class RuinBuilder {
+class RuinBuilder extends StructureCanvas {
 
     private static final int LOT = RuinsStructure.LOT;
     private static final int ROAD = RuinsStructure.ROAD;
@@ -48,25 +44,20 @@ class RuinBuilder {
     private static final Block[] ROOFS = {Blocks.DARK_OAK_STAIRS, Blocks.DEEPSLATE_TILE_STAIRS, Blocks.SPRUCE_STAIRS,
             Blocks.COBBLED_DEEPSLATE_STAIRS};
     private static final Block[] DEBRIS = {Blocks.COBBLESTONE, Blocks.CRACKED_STONE_BRICKS, Blocks.ANDESITE, Blocks.STONE};
-    private static final Block[] CAR_COLORS = {Blocks.RED_TERRACOTTA, Blocks.ORANGE_TERRACOTTA, Blocks.CYAN_TERRACOTTA,
-            Blocks.BROWN_TERRACOTTA, Blocks.LIGHT_GRAY_CONCRETE, Blocks.WEATHERED_CUT_COPPER, Blocks.BLUE_TERRACOTTA};
 
     private final RuinPiece piece;
-    private final WorldGenLevel level;
-    private final BoundingBox chunk;
     private final BoundingBox box;
     private final RandomSource random; // gives the same numbers in every chunk
 
     RuinBuilder(RuinPiece piece, WorldGenLevel level, BoundingBox chunk) {
+        super(level, chunk, piece.seed, piece.facing);
         this.piece = piece;
-        this.level = level;
-        this.chunk = chunk;
         this.box = piece.getBoundingBox();
         this.random = RandomSource.create(piece.seed);
     }
 
     void build() {
-        prepareGround();
+        prepareGround(box);
         switch (piece.kind) {
             case OFFICE -> {
                 pave();
@@ -95,26 +86,6 @@ class RuinBuilder {
     }
 
     // ---------------------------------------------------------------- ground
-
-    // Clear the terrain above street level and fill holes below it
-    private void prepareGround() {
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int x = Math.max(box.minX(), chunk.minX()); x <= Math.min(box.maxX(), chunk.maxX()); x++) {
-            for (int z = Math.max(box.minZ(), chunk.minZ()); z <= Math.min(box.maxZ(), chunk.maxZ()); z++) {
-                int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
-                for (int y = box.minY() + 1; y <= top; y++) {
-                    level.setBlock(pos.set(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-                }
-                Block surface = smooth(x, 0, z, 7) > 0.5f ? Blocks.COARSE_DIRT : Blocks.DIRT;
-                level.setBlock(pos.set(x, box.minY(), z), surface.defaultBlockState(), Block.UPDATE_CLIENTS);
-                for (int y = box.minY() - 1; y > box.minY() - 20; y--) {
-                    BlockState state = level.getBlockState(pos.set(x, y, z));
-                    if (state.getFluidState().isEmpty() && !state.canBeReplaced()) continue;
-                    level.setBlock(pos, Blocks.DIRT.defaultBlockState(), Block.UPDATE_CLIENTS);
-                }
-            }
-        }
-    }
 
     private void pave() {
         for (int x = 0; x < LOT; x++) {
@@ -287,7 +258,7 @@ class RuinBuilder {
         }
         furnish(x1, z1);
         yard(door);
-        if (car) car(17, carZ, true, carColor);
+        if (car) car(17, carZ, 0, true, carColor);
     }
 
     private void gableRoof(int x0, int x1, int z0, int z1, int height, Block wall, Block roof, float damage) {
@@ -390,7 +361,7 @@ class RuinBuilder {
             }
         }
         chest(16, 1, 18, Direction.NORTH, CITY_LOOT);
-        car(10, 3, true, pick(CAR_COLORS));
+        car(10, 3, 0, true, pick(CAR_COLORS));
     }
 
     private void parking() {
@@ -401,8 +372,8 @@ class RuinBuilder {
             }
         }
         for (int bay = 0; bay < 4; bay++) {
-            if (random.nextFloat() < 0.65f) car(bay * 5 + 1, 1, true, pick(CAR_COLORS));
-            if (random.nextFloat() < 0.65f) car(bay * 5 + 1, 15, true, pick(CAR_COLORS));
+            if (random.nextFloat() < 0.65f) car(bay * 5 + 1, 1, 0, true, pick(CAR_COLORS));
+            if (random.nextFloat() < 0.65f) car(bay * 5 + 1, 15, 0, true, pick(CAR_COLORS));
         }
     }
 
@@ -444,7 +415,9 @@ class RuinBuilder {
                 boolean wall = (x == 3 || x == 18) && z >= 3 && z <= 18 || (z == 3 || z == 18) && x >= 3 && x <= 18;
                 int wallHeight = Math.round(smooth(x, 32, z, 4) * 9) - 1;
                 for (int y = 1; wall && y <= wallHeight; y++) put(x, y, z, worn(Blocks.BRICKS, x, y, z));
-                if (hash(x, 33, z) < 0.03f) put(x, height + 1, z, Blocks.IRON_BARS.defaultBlockState());
+                float top = hash(x, 33, z);
+                if (top < 0.03f) put(x, height + 1, z, Blocks.IRON_BARS.defaultBlockState());
+                else if (top < 0.05f) put(x, height + 1, z, WastelandMaterials.SCRAP_HEAP.get().defaultBlockState());
             }
         }
         chest(11, 1 + Math.round(smooth(11, 31, 11, 5) * 6), 11, Direction.NORTH, CITY_LOOT);
@@ -462,7 +435,8 @@ class RuinBuilder {
                     float roll = hash(x, 52, z);
                     Block floor = roll < 0.35f ? Blocks.BLACKSTONE : roll < 0.6f ? Blocks.BASALT
                             : roll < 0.63f ? Blocks.MAGMA_BLOCK : Blocks.COARSE_DIRT;
-                    if (distance < 4 && roll > 0.7f) floor = UraniumBlocks.RADIOACTIVE_URANIUM_ORE.get();
+                    if (distance < 8 && roll > 0.63f && roll < 0.75f) floor = WastelandMaterials.TRINITITE.get();
+                    if (distance < 4 && roll > 0.75f) floor = UraniumBlocks.RADIOACTIVE_URANIUM_ORE.get();
                     put(x, -depth, z, floor.defaultBlockState());
                     put(x, -depth - 1, z, Blocks.STONE.defaultBlockState());
                 } else if (distance < 12.5 && hash(x, 53, z) < 0.5f) {
@@ -491,7 +465,7 @@ class RuinBuilder {
         lamp(0, 5);
         lamp(ROAD - 1, 16);
         if (random.nextFloat() < 0.4f) {
-            car(1 + random.nextInt(3), 1 + random.nextInt(13), true, pick(CAR_COLORS));
+            car(1 + random.nextInt(3), 1 + random.nextInt(13), 0, true, pick(CAR_COLORS));
         }
     }
 
@@ -519,23 +493,6 @@ class RuinBuilder {
         int height = hash(x, 80, z) < 0.35f ? 2 : 5; // some have snapped
         for (int y = 1; y <= height; y++) put(x, y, z, Blocks.POLISHED_DEEPSLATE_WALL.defaultBlockState());
         if (height == 5) put(x, 6, z, Blocks.REDSTONE_LAMP.defaultBlockState());
-    }
-
-    // A rusted wreck, 3 wide and 6 long
-    private void car(int x0, int z0, boolean alongZ, Block color) {
-        for (int side = 0; side < 3; side++) {
-            for (int length = 0; length < 6; length++) {
-                int x = x0 + (alongZ ? side : length);
-                int z = z0 + (alongZ ? length : side);
-                boolean wheel = side != 1 && (length == 1 || length == 4);
-                put(x, 1, z, (wheel ? Blocks.COAL_BLOCK : color).defaultBlockState());
-                boolean cabin = length >= 2 && length <= 4;
-                if (cabin && hash(x, 81, z) < 0.75f) {
-                    put(x, 2, z, side == 1 && length == 3 ? color.defaultBlockState()
-                            : Blocks.GRAY_STAINED_GLASS.defaultBlockState());
-                }
-            }
-        }
     }
 
     // ---------------------------------------------------------------- wildlife
@@ -570,7 +527,8 @@ class RuinBuilder {
         return piece.kind.ordinal() >= RuinPiece.Kind.ROAD_X.ordinal();
     }
 
-    private BlockPos world(int x, int y, int z) {
+    @Override
+    BlockPos world(int x, int y, int z) {
         int last = LOT - 1;
         if (piece.kind == RuinPiece.Kind.ROAD_X) {
             return new BlockPos(box.minX() + z, box.minY() + y, box.minZ() + x);
@@ -581,27 +539,6 @@ class RuinBuilder {
             case CLOCKWISE_180 -> new BlockPos(box.minX() + last - x, box.minY() + y, box.minZ() + last - z);
             case COUNTERCLOCKWISE_90 -> new BlockPos(box.minX() + z, box.minY() + y, box.minZ() + last - x);
         };
-    }
-
-    @SuppressWarnings("deprecation")
-    private void put(int x, int y, int z, BlockState state) {
-        BlockPos pos = world(x, y, z);
-        if (!chunk.isInside(pos)) return;
-        level.setBlock(pos, state.rotate(piece.facing), Block.UPDATE_CLIENTS);
-
-        // These connect to their neighbors, which Minecraft works out once the chunk is complete
-        Block block = state.getBlock();
-        if (block instanceof CrossCollisionBlock || block instanceof WallBlock || block instanceof StairBlock) {
-            level.getChunk(pos).markPosForPostprocessing(pos);
-        }
-    }
-
-    private void chest(int x, int y, int z, Direction facing, ResourceLocation loot) {
-        put(x, y, z, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing));
-        BlockPos pos = world(x, y, z);
-        if (chunk.isInside(pos) && level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity container) {
-            container.setLootTable(loot, piece.seed ^ pos.asLong());
-        }
     }
 
     private void pileOn(int x, int z, int max) {
@@ -615,35 +552,4 @@ class RuinBuilder {
         return options[random.nextInt(options.length)];
     }
 
-    // Mostly the given block, with some damaged ones mixed in
-    private BlockState worn(Block block, int x, int y, int z) {
-        float roll = hash(x, y + 300, z);
-        if (roll > 0.14f) return block.defaultBlockState();
-        if (block == Blocks.STONE_BRICKS) return Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
-        if (block == Blocks.SPRUCE_PLANKS) return Blocks.COARSE_DIRT.defaultBlockState();
-        return (roll < 0.05f ? Blocks.COBBLESTONE : roll < 0.1f ? Blocks.ANDESITE : Blocks.STONE).defaultBlockState();
-    }
-
-    private boolean isHole(int x, int y, int z, float amount) {
-        return smooth(x, y, z, 4) < amount;
-    }
-
-    /** A random number from 0 to 1 that is always the same for the same position. */
-    private float hash(int x, int y, int z) {
-        long h = piece.seed + x * 0x9E3779B97F4A7C15L + y * 0xC2B2AE3D27D4EB4FL + z * 0x165667B19E3779F9L;
-        h = (h ^ (h >>> 30)) * 0xBF58476D1CE4E5B9L;
-        h = (h ^ (h >>> 27)) * 0x94D049BB133111EBL;
-        return ((h ^ (h >>> 31)) >>> 40) / (float) (1 << 24);
-    }
-
-    /** Like {@link #hash}, but nearby positions get similar numbers. */
-    private float smooth(int x, int y, int z, int scale) {
-        int cx = Math.floorDiv(x, scale), cy = Math.floorDiv(y, scale), cz = Math.floorDiv(z, scale);
-        float fx = (float) Mth.smoothstep(Math.floorMod(x, scale) / (double) scale);
-        float fy = (float) Mth.smoothstep(Math.floorMod(y, scale) / (double) scale);
-        float fz = (float) Mth.smoothstep(Math.floorMod(z, scale) / (double) scale);
-        return (float) Mth.lerp3(fx, fy, fz,
-                hash(cx, cy, cz), hash(cx + 1, cy, cz), hash(cx, cy + 1, cz), hash(cx + 1, cy + 1, cz),
-                hash(cx, cy, cz + 1), hash(cx + 1, cy, cz + 1), hash(cx, cy + 1, cz + 1), hash(cx + 1, cy + 1, cz + 1));
-    }
 }

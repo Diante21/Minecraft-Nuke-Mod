@@ -4,6 +4,19 @@
     "nukemod:uranium_brick_block",
     "nukemod:radioactive_uranium_ore",
     "nukemod:uranium_ore",
-    "nukemod:uranium_deepslate_ore"
+    "nukemod:uranium_deepslate_ore",
+    "nukemod:lead_ore",
+    "nukemod:deepslate_lead_ore",
+    "nukemod:lead_block",
+    "nukemod:scrap_heap",
+    "nukemod:graphite_block",
+    "nukemod:trinitite",
+    "nukemod:trinitite_lamp",
+    "nukemod:breeder_reactor",
+    "nukemod:waste_barrel",
+    "nukemod:irradiated_stone",
+    "nukemod:irradiated_deepslate",
+    "nukemod:rad_crystal",
+    "nukemod:rad_crystal_block"
   ]
 }

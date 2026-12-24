@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "nukemod:rad_pork"
+  },
+  "result": "nukemod:cooked_rad_pork",
+  "experience": 0.35,
+  "cookingtime": 600
+}

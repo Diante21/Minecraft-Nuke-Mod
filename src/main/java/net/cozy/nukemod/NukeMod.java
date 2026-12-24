@@ -3,8 +3,16 @@ package net.cozy.nukemod;
 import com.mojang.logging.LogUtils;
 import net.cozy.nukemod.block.UraniumBlocks;
 import net.cozy.nukemod.entities.ModEntities;
+import net.cozy.nukemod.item.PlutoniumCreativeModeTab;
 import net.cozy.nukemod.item.PlutoniumItems;
+import net.cozy.nukemod.materials.WastelandMaterials;
 import net.cozy.nukemod.nn.zombies.SmartZombieEntity;
+import net.cozy.nukemod.radiation.RadiationItems;
+import net.cozy.nukemod.creatures.CreatureTypes;
+import net.cozy.nukemod.creatures.animals.MutantAnimals;
+import net.cozy.nukemod.creatures.animals.RadFoods;
+import net.cozy.nukemod.radiation.RadiationNetwork;
+import net.cozy.nukemod.reactor.ReactorTypes;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.cozy.nukemod.item.UraniumCreativeModeTab;
 import net.cozy.nukemod.item.UraniumItems;
@@ -12,6 +20,7 @@ import net.cozy.nukemod.sounds.ModSounds;
 import net.cozy.nukemod.textures.NukeModParticles;
 import net.cozy.nukemod.wasteland.WastelandBiomeModifier;
 import net.cozy.nukemod.wasteland.WastelandWorldgen;
+import net.cozy.nukemod.wasteland.storm.StormNetwork;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -47,11 +56,14 @@ public class NukeMod
         MinecraftForge.EVENT_BUS.register(this);
 
 
+        PlutoniumCreativeModeTab.register();
+        WastelandMaterials.register(modEventBus);
         UraniumCreativeModeTab.register(modEventBus);
         UraniumItems.register(modEventBus);
         UraniumBlocks.register(modEventBus);
 
         PlutoniumItems.register(modEventBus);
+        ReactorTypes.register(modEventBus);
 
         NukeModParticles.register(modEventBus);
 
@@ -61,6 +73,13 @@ public class NukeMod
 
         WastelandBiomeModifier.register(modEventBus);
         WastelandWorldgen.register(modEventBus);
+
+        RadiationItems.register(modEventBus);
+        CreatureTypes.register(modEventBus);
+        MutantAnimals.register();
+        RadFoods.register(modEventBus);
+        RadiationNetwork.register();
+        StormNetwork.register();
 
         modEventBus.addListener(this::registerAttributes);
 
@@ -93,8 +112,14 @@ public class NukeMod
             event.accept(PlutoniumItems.RAW_PLUTONIUM);
         }
 
+        if(event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(RadiationItems.RADAWAY);
+            event.accept(RadiationItems.RAD_X);
+        }
+
         if(event.getTabKey() == CreativeModeTabs.COMBAT){
             event.accept(UraniumItems.URANIUM_SWORD);
+            event.accept(PlutoniumItems.PLUTONIUM_SWORD);
         }
 
         if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
@@ -111,6 +136,9 @@ public class NukeMod
         if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES){
             event.accept(UraniumItems.URANIUM_CHISEL);
             event.accept(UraniumItems.URANIUM_AXE);
+            event.accept(UraniumItems.URANIUM_SHOVEL);
+            event.accept(PlutoniumItems.PLUTONIUM_AXE);
+            event.accept(PlutoniumItems.PLUTONIUM_SHOVEL);
         }
 
 

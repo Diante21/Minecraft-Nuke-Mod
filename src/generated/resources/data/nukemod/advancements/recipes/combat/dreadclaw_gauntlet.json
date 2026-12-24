@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_talon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "nukemod:dreadclaw_talon"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nukemod:dreadclaw_gauntlet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_talon",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nukemod:dreadclaw_gauntlet"
+    ]
+  },
+  "sends_telemetry_event": false
+}

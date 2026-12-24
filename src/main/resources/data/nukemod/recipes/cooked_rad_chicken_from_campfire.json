@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "nukemod:rad_chicken"
+  },
+  "result": "nukemod:cooked_rad_chicken",
+  "experience": 0.35,
+  "cookingtime": 600
+}

@@ -1,0 +1,79 @@
+{
+  "type": "minecraft:random_boolean_selector",
+  "config": {
+    "feature_true": {
+      "feature": {
+        "type": "minecraft:huge_red_mushroom",
+        "config": {
+          "foliage_radius": 2,
+          "cap_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "nukemod:glowing_mushroom_cap",
+              "Properties": {
+                "down": "false",
+                "up": "true",
+                "north": "true",
+                "east": "true",
+                "south": "true",
+                "west": "true"
+              }
+            }
+          },
+          "stem_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "nukemod:glowing_mushroom_stem",
+              "Properties": {
+                "down": "false",
+                "up": "false",
+                "north": "true",
+                "east": "true",
+                "south": "true",
+                "west": "true"
+              }
+            }
+          }
+        }
+      },
+      "placement": []
+    },
+    "feature_false": {
+      "feature": {
+        "type": "minecraft:huge_brown_mushroom",
+        "config": {
+          "foliage_radius": 3,
+          "cap_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "nukemod:glowing_mushroom_cap",
+              "Properties": {
+                "down": "false",
+                "up": "true",
+                "north": "true",
+                "east": "true",
+                "south": "true",
+                "west": "true"
+              }
+            }
+          },
+          "stem_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "nukemod:glowing_mushroom_stem",
+              "Properties": {
+                "down": "false",
+                "up": "false",
+                "north": "true",
+                "east": "true",
+                "south": "true",
+                "west": "true"
+              }
+            }
+          }
+        }
+      },
+      "placement": []
+    }
+  }
+}

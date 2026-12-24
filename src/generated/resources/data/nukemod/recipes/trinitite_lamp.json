@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "nukemod:lead_ingot"
+    },
+    "T": {
+      "item": "nukemod:trinitite_shard"
+    }
+  },
+  "pattern": [
+    " T ",
+    "TLT",
+    " T "
+  ],
+  "result": {
+    "item": "nukemod:trinitite_lamp"
+  },
+  "show_notification": true
+}

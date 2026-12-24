@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "nukemod:block/tatos_stage0"
+    },
+    "age=1": {
+      "model": "nukemod:block/tatos_stage0"
+    },
+    "age=2": {
+      "model": "nukemod:block/tatos_stage0"
+    },
+    "age=3": {
+      "model": "nukemod:block/tatos_stage1"
+    },
+    "age=4": {
+      "model": "nukemod:block/tatos_stage1"
+    },
+    "age=5": {
+      "model": "nukemod:block/tatos_stage2"
+    },
+    "age=6": {
+      "model": "nukemod:block/tatos_stage2"
+    },
+    "age=7": {
+      "model": "nukemod:block/tatos_stage3"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minecraft:blast_furnace"
+    },
+    "G": {
+      "item": "nukemod:graphite_block"
+    },
+    "L": {
+      "item": "nukemod:lead_block"
+    },
+    "U": {
+      "item": "nukemod:uranium_block"
+    }
+  },
+  "pattern": [
+    "LGL",
+    "GUG",
+    "LFL"
+  ],
+  "result": {
+    "item": "nukemod:breeder_reactor"
+  },
+  "show_notification": true
+}

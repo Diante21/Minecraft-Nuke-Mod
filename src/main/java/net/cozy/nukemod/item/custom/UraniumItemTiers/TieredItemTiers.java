@@ -1,5 +1,6 @@
 package net.cozy.nukemod.item.custom.UraniumItemTiers;
 
+import net.cozy.nukemod.item.PlutoniumItems;
 import net.cozy.nukemod.item.UraniumItems;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
@@ -9,7 +10,11 @@ public enum TieredItemTiers implements Tier {
 
     // Define the URANIUM tier with appropriate values
     URANIUM(4, 2500, 9.5f, 4.0f, 20,
-            () -> Ingredient.of(UraniumItems.URANIUM_INGOT.get(), Items.DIAMOND));
+            () -> Ingredient.of(UraniumItems.URANIUM_INGOT.get(), Items.DIAMOND)),
+
+    // A step up from uranium: +2 damage, faster digging and longer lasting
+    PLUTONIUM(4, 3500, 11.0f, 6.0f, 22,
+            () -> Ingredient.of(PlutoniumItems.PLUTONIUM_INGOT.get()));
 
 
 

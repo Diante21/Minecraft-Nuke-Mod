@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "nukemod:rad_mutton"
+  },
+  "result": "nukemod:cooked_rad_mutton",
+  "experience": 0.35,
+  "cookingtime": 600
+}

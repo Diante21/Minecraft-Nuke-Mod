@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "nukemod:settlement",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 12,
+    "separation": 7,
+    "salt": 55120987
+  }
+}

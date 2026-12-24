@@ -1,0 +1,8 @@
+{
+  "type": "nukemod:landmark",
+  "biomes": "#nukemod:has_structure/ruins",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {},
+  "kind": "crashed_plane"
+}

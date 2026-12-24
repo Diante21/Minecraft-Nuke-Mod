@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "nukemod:block/glow_threads"
+    },
+    "tip=true": {
+      "model": "nukemod:block/glow_threads_tip"
+    }
+  }
+}

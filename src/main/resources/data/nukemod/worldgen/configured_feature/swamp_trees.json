@@ -1,0 +1,7 @@
+{
+  "type": "nukemod:dead_tree",
+  "config": {
+    "log": "minecraft:dark_oak_log",
+    "source": "nukemod:swamp_trees"
+  }
+}

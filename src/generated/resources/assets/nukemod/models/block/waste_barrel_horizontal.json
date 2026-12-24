@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "nukemod:block/waste_barrel_top",
+    "side": "nukemod:block/waste_barrel_side"
+  }
+}

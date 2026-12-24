@@ -18,6 +18,8 @@
     "minecraft:cherry_grove",
     "minecraft:jungle",
     "minecraft:sparse_jungle",
-    "minecraft:bamboo_jungle"
+    "minecraft:bamboo_jungle",
+    "nukemod:glassed_desert",
+    "nukemod:burned_forest"
   ]
 }
