@@ -193,13 +193,21 @@ public final class HighwayNetwork {
         return cityAt.computeIfAbsent(new Cell(cellX, cellZ), cell -> Optional.ofNullable(findCity(cell)));
     }
 
-    // Goes through the same steps as Minecraft does when it places the city, see ChunkGenerator.createStructures
     private City findCity(Cell cell) {
-        ServerLevel level = terrain.level;
         ChunkPos chunk = placement.getPotentialStructureChunk(seed, cell.x * placement.spacing(), cell.z * placement.spacing());
+        StructureStart start = predict(terrain.level, cities, placement, chunk);
+        return start == null ? null : City.of(start, seed);
+    }
+
+    /**
+     * Which structure of the set the world has at this chunk, or null, without generating anything. Goes through
+     * the same steps as Minecraft does when it places one, see ChunkGenerator.createStructures.
+     */
+    static StructureStart predict(ServerLevel level, StructureSet set, RandomSpreadStructurePlacement placement, ChunkPos chunk) {
+        long seed = level.getSeed();
         if (!placement.isStructureChunk(level.getChunkSource().getGeneratorState(), chunk.x, chunk.z)) return null;
 
-        List<StructureSet.StructureSelectionEntry> options = new ArrayList<>(cities.structures());
+        List<StructureSet.StructureSelectionEntry> options = new ArrayList<>(set.structures());
         int total = options.stream().mapToInt(StructureSet.StructureSelectionEntry::weight).sum();
         WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0));
         random.setLargeFeatureSeed(seed, chunk.x, chunk.z);
@@ -214,7 +222,7 @@ public final class HighwayNetwork {
             ChunkGenerator generator = level.getChunkSource().getGenerator();
             StructureStart start = structure.generate(level.registryAccess(), generator, generator.getBiomeSource(),
                     level.getChunkSource().randomState(), level.getStructureManager(), seed, chunk, 0, level, structure.biomes()::contains);
-            if (start.isValid()) return City.of(start, seed);
+            if (start.isValid()) return start;
         }
         return null;
     }

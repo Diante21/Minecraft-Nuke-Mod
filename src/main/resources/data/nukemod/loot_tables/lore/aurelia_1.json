@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"The Meridian Line\",author:\"Envoy Ilse Marrin\",pages:[\"{\\\"text\\\": \\\"Two countries, one valley. The Meridian belongs to neither of us, and all the uranium on this continent lies under it.\\\"}\",\"{\\\"text\\\": \\\"For sixty years a painted line kept the peace: Aurelia north of it, the Korvath Union south.\\\"}\",\"{\\\"text\\\": \\\"Last spring our surveyors found that Korvath had been digging sideways, under the line and into our half.\\\"}\",\"{\\\"text\\\": \\\"They say we did it first. I have seen both maps. I no longer know which one is older.\\\"}\",\"{\\\"text\\\": \\\"The talks ended today. Nobody shook hands.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "nukemod:lore/aurelia_1"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "nukemod:lore/aurelia_2"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "nukemod:lore/aurelia_3"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "nukemod:lore/aurelia_4"
+        }
+      ]
+    }
+  ]
+}

@@ -34,6 +34,7 @@ public final class RadStorm extends SavedData {
 
     // --- Tune these to taste (20 ticks are a second) ---
     static final int WARNING_TICKS = 60 * 20;
+    private static final int FALLOUT_TICKS = 25 * 20; // from a nuclear explosion to the storm
     private static final int SHORTEST = 3 * 60 * 20;
     private static final int LONGEST = 5 * 60 * 20;
     private static final int DAY = 24000;
@@ -113,6 +114,14 @@ public final class RadStorm extends SavedData {
             }
         } else if (phase == Phase.STORM) {
             StormEffects.tick(level);
+        }
+    }
+
+    /** A nuclear explosion in the Overworld soon brings a storm with it, unless storms are turned off. */
+    public static void fallout(ServerLevel level) {
+        RadStorm storm = get(level);
+        if (level.dimension() == Level.OVERWORLD && Config.stormsEnabled && (storm.phase == Phase.CALM || storm.phase == Phase.WARNING && storm.ticksLeft > FALLOUT_TICKS)) {
+            storm.change(level, Phase.WARNING, FALLOUT_TICKS, "message.nukemod.storm.fallout", ChatFormatting.YELLOW);
         }
     }
 

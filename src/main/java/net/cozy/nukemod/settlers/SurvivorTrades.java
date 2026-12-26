@@ -2,6 +2,7 @@ package net.cozy.nukemod.settlers;
 
 import net.cozy.nukemod.creatures.animals.RadFoods;
 import net.cozy.nukemod.item.UraniumItems;
+import net.cozy.nukemod.labs.LabItems;
 import net.cozy.nukemod.materials.WastelandMaterials;
 import net.cozy.nukemod.radiation.RadiationItems;
 import net.cozy.nukemod.wasteland.plants.WastelandPlants;
@@ -66,6 +67,7 @@ final class SurvivorTrades {
                 offers.add(sell(10, new ItemStack(Items.BOW), 2));
                 offers.add(sell(9, new ItemStack(Items.SHIELD), 2));
                 offers.add(buy(Items.GUNPOWDER, 3, 4, 8));
+                sometimes.add(sell(14, new ItemStack(LabItems.ENERGY_CELL.get(), 8), 3));
                 sometimes.add(sell(16, new ItemStack(Items.IRON_SWORD), 2));
                 sometimes.add(sell(16, new ItemStack(Items.CROSSBOW), 2));
                 sometimes.add(sell(34, strongBow(), 1));
@@ -79,6 +81,7 @@ final class SurvivorTrades {
                 offers.add(buy(Items.ROTTEN_FLESH, 12, 2, 8));
                 offers.add(sell(4, new ItemStack(Items.TORCH, 12), 8));
                 offers.add(sell(6, new ItemStack(WastelandMaterials.LEAD_INGOT.get(), 2), 6));
+                offers.add(sell(32, new ItemStack(LabItems.TRACKER.get()), 1));
                 sometimes.add(sell(6, new ItemStack(Items.COMPASS), 2));
                 sometimes.add(sell(5, new ItemStack(Items.REDSTONE, 6), 5));
                 sometimes.add(sell(30, new ItemStack(Items.DIAMOND), 2));

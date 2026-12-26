@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "item": "nukemod:korvathi_launch_key"
+    },
+    "title": {
+      "translate": "advancements.nukemod.launch_keys.title"
+    },
+    "description": {
+      "translate": "advancements.nukemod.launch_keys.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "aurelian_launch_key": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "nukemod:aurelian_launch_key"
+            ]
+          }
+        ]
+      }
+    },
+    "korvathi_launch_key": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "nukemod:korvathi_launch_key"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "nukemod:war/keycard"
+}

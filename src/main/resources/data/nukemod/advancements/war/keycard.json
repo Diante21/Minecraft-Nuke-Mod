@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "item": "nukemod:aurelian_keycard"
+    },
+    "title": {
+      "translate": "advancements.nukemod.keycard.title"
+    },
+    "description": {
+      "translate": "advancements.nukemod.keycard.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "aurelian_keycard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "nukemod:aurelian_keycard"
+            ]
+          }
+        ]
+      }
+    },
+    "korvathi_keycard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "nukemod:korvathi_keycard"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "nukemod:war/signal",
+  "requirements": [
+    [
+      "aurelian_keycard",
+      "korvathi_keycard"
+    ]
+  ]
+}

@@ -3,8 +3,13 @@ package net.cozy.nukemod;
 import com.mojang.logging.LogUtils;
 import net.cozy.nukemod.block.UraniumBlocks;
 import net.cozy.nukemod.entities.ModEntities;
+import net.cozy.nukemod.guide.GuideNetwork;
 import net.cozy.nukemod.item.PlutoniumCreativeModeTab;
 import net.cozy.nukemod.item.PlutoniumItems;
+import net.cozy.nukemod.labs.LabItems;
+import net.cozy.nukemod.launch.LaunchNetwork;
+import net.cozy.nukemod.powerarmor.PowerArmorItems;
+import net.cozy.nukemod.powerarmor.PowerArmorNetwork;
 import net.cozy.nukemod.materials.WastelandMaterials;
 import net.cozy.nukemod.nn.zombies.SmartZombieEntity;
 import net.cozy.nukemod.radiation.RadiationItems;
@@ -58,6 +63,8 @@ public class NukeMod
 
         PlutoniumCreativeModeTab.register();
         WastelandMaterials.register(modEventBus);
+        LabItems.register(modEventBus);
+        PowerArmorItems.register(modEventBus);
         UraniumCreativeModeTab.register(modEventBus);
         UraniumItems.register(modEventBus);
         UraniumBlocks.register(modEventBus);
@@ -80,6 +87,9 @@ public class NukeMod
         RadFoods.register(modEventBus);
         RadiationNetwork.register();
         StormNetwork.register();
+        LaunchNetwork.register();
+        PowerArmorNetwork.register();
+        GuideNetwork.register();
 
         modEventBus.addListener(this::registerAttributes);
 
@@ -120,6 +130,14 @@ public class NukeMod
         if(event.getTabKey() == CreativeModeTabs.COMBAT){
             event.accept(UraniumItems.URANIUM_SWORD);
             event.accept(PlutoniumItems.PLUTONIUM_SWORD);
+            event.accept(UraniumItems.URANIUM_HELMET);
+            event.accept(UraniumItems.URANIUM_CHESTPLATE);
+            event.accept(UraniumItems.URANIUM_LEGGINGS);
+            event.accept(UraniumItems.URANIUM_BOOTS);
+            event.accept(PlutoniumItems.PLUTONIUM_HELMET);
+            event.accept(PlutoniumItems.PLUTONIUM_CHESTPLATE);
+            event.accept(PlutoniumItems.PLUTONIUM_LEGGINGS);
+            event.accept(PlutoniumItems.PLUTONIUM_BOOTS);
         }
 
         if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {

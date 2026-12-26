@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "nukemod:nuclear_warhead"
+    },
+    "title": {
+      "translate": "advancements.nukemod.launch.title"
+    },
+    "description": {
+      "translate": "advancements.nukemod.launch.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "launched": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "nukemod:war/bankrupt"
+}

@@ -25,6 +25,10 @@ public class UraniumCreativeModeTab {
                         output.accept(UraniumItems.URANIUM_SWORD.get());
                         output.accept(UraniumItems.URANIUM_AXE.get());
                         output.accept(UraniumItems.URANIUM_SHOVEL.get());
+                        output.accept(UraniumItems.URANIUM_HELMET.get());
+                        output.accept(UraniumItems.URANIUM_CHESTPLATE.get());
+                        output.accept(UraniumItems.URANIUM_LEGGINGS.get());
+                        output.accept(UraniumItems.URANIUM_BOOTS.get());
                     })
                     .build());
 

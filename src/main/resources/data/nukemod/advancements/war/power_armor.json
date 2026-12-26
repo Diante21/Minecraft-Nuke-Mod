@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "nukemod:power_armor_helmet"
+    },
+    "title": {
+      "translate": "advancements.nukemod.power_armor.title"
+    },
+    "description": {
+      "translate": "advancements.nukemod.power_armor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "worn": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "nukemod:war/signal"
+}

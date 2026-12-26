@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "UUU",
+    "ULU"
+  ],
+  "key": {
+    "U": {
+      "item": "nukemod:uranium_ingot"
+    },
+    "L": {
+      "item": "nukemod:lead_ingot"
+    }
+  },
+  "result": {
+    "item": "nukemod:uranium_helmet"
+  }
+}

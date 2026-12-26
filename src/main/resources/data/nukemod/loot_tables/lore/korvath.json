@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "nukemod:lore/korvath_1"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "nukemod:lore/korvath_2"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "nukemod:lore/korvath_3"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "nukemod:lore/korvath_4"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Hammerfall Trials\",author:\"Engineer P. Zhorin\",pages:[\"{\\\"text\\\": \\\"The request was for artillery that one man can carry. The answer is a very small bomb and a very brave man.\\\"}\",\"{\\\"text\\\": \\\"Trial 1. Good flash. Good cloud. The test house is gone, and so is the hill behind it.\\\"}\",\"{\\\"text\\\": \\\"Trial 3. Do not fire it at a wall you are standing next to. I did not think I had to write this down.\\\"}\",\"{\\\"text\\\": \\\"The ground glows for a while after. The crew must take Rad-X before, and RadAway after.\\\"}\",\"{\\\"text\\\": \\\"The prototype is in the armory. Site directors carry the keycard.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

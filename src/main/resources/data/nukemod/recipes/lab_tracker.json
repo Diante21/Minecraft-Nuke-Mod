@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CRC",
+    "RKR",
+    "SCS"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "K": {
+      "item": "minecraft:compass"
+    },
+    "S": {
+      "item": "nukemod:scrap_metal"
+    }
+  },
+  "result": {
+    "item": "nukemod:lab_tracker",
+    "count": 1
+  }
+}

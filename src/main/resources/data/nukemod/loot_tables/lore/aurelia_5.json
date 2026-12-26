@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Report on 06:12\",author:\"Analyst Ruo Benn\",pages:[\"{\\\"text\\\": \\\"For the Chancellor only. I have gone through the radar tapes of the last morning.\\\"}\",\"{\\\"text\\\": \\\"The forty missiles did not come from Korvath. Twenty of them hit us. The other twenty turned south, and hit Korvath.\\\"}\",\"{\\\"text\\\": \\\"I followed their tracks back to the ground. Eight launch sites, all in the empty land near the border.\\\"}\",\"{\\\"text\\\": \\\"The land has an owner: the Cranewell Corporation. The same people who built our vaults.\\\"}\",\"{\\\"text\\\": \\\"We never had an enemy that morning. We had a salesman.\\\"}\",\"{\\\"text\\\": \\\"His tower stands far from both countries. Two locks on his desk, they say, and our launch key fits one of them.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

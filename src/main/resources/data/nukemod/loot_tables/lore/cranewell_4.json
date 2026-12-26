@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"My Wasteland\",author:\"Silas Crane\",pages:[\"{\\\"text\\\": \\\"Day 1. It is quieter than I thought. The view is excellent.\\\"}\",\"{\\\"text\\\": \\\"Day 40. The board is gone. The staff is gone. The robots do not ask for a raise.\\\"}\",\"{\\\"text\\\": \\\"Year 2. They have towns now. They trade with SCRAP. There will be one coin, and my face will be on it.\\\"}\",\"{\\\"text\\\": \\\"The suit is finished. Gold does not rust, and people kneel for it. I have tried this.\\\"}\",\"{\\\"text\\\": \\\"The two launch keys still worry me. With both of them someone could open my desk, and see everything I signed.\\\"}\",\"{\\\"text\\\": \\\"Let them come. I ended two countries before breakfast. I can manage one visitor.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

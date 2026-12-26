@@ -1,0 +1,26 @@
+{
+  "type": "nukemod:landmark",
+  "biomes": "#nukemod:has_structure/ruins",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "nukemod:smart_zombie",
+          "weight": 60,
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "type": "nukemod:radroach",
+          "weight": 60,
+          "minCount": 2,
+          "maxCount": 4
+        }
+      ]
+    }
+  },
+  "kind": "korvathi_lab"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"The Last Day\",author:\"Watch Officer D. Hale\",pages:[\"{\\\"text\\\": \\\"06:12. Forty tracks on the big screen, all from the south. Korvathi missiles. I checked it twice.\\\"}\",\"{\\\"text\\\": \\\"06:14. The Chancellor asked if I was sure. I said yes. She gave the order.\\\"}\",\"{\\\"text\\\": \\\"06:15. Ours are away. The floor is still shaking.\\\"}\",\"{\\\"text\\\": \\\"06:31. The first flash. Then the second. Then I stopped counting.\\\"}\",\"{\\\"text\\\": \\\"06:40. I ran the tape again. The forty tracks appear at 06:12. Our stations on the border saw nothing leave Korvath before 06:19.\\\"}\",\"{\\\"text\\\": \\\"So what did I see?\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

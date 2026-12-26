@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "nukemod:aurelian_main_lab",
+      "weight": 1
+    },
+    {
+      "structure": "nukemod:korvathi_main_lab",
+      "weight": 1
+    },
+    {
+      "structure": "nukemod:crane_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 18,
+    "salt": 61209417
+  }
+}

@@ -61,6 +61,22 @@ public class Config
             .comment("Average number of Minecraft days between rad storms")
             .defineInRange("storm.days", 3.0, 0.05, 1000.0);
 
+    private static final ForgeConfigSpec.BooleanValue LAUNCH_ENABLED = BUILDER
+            .comment("Whether players can launch nuclear missiles. The /nuke command always works")
+            .define("launch.enabled", true);
+
+    private static final ForgeConfigSpec.BooleanValue LAUNCH_BREAKS_BLOCKS = BUILDER
+            .comment("Whether nuclear missiles destroy blocks. If not, they only hurt and irradiate")
+            .define("launch.breaksBlocks", true);
+
+    private static final ForgeConfigSpec.IntValue LAUNCH_RADIUS = BUILDER
+            .comment("Radius of a nuclear missile's crater in blocks. The land burns a little over twice as far")
+            .defineInRange("launch.radius", 32, 8, 64);
+
+    private static final ForgeConfigSpec.BooleanValue GUIDE_ENABLED = BUILDER
+            .comment("Whether a guide meets every player and follows them around")
+            .define("guide.enabled", true);
+
     static final ForgeConfigSpec SPEC = BUILDER.build();
 
     public static boolean logDirtBlock;
@@ -73,6 +89,10 @@ public class Config
     public static boolean reactorMeltdown = true;
     public static boolean stormsEnabled = true;
     public static double stormDays = 3;
+    public static boolean launchEnabled = true;
+    public static boolean launchBreaksBlocks = true;
+    public static int launchRadius = 32;
+    public static boolean guideEnabled = true;
 
     private static boolean validateItemName(final Object obj)
     {
@@ -91,6 +111,10 @@ public class Config
         reactorMeltdown = REACTOR_MELTDOWN.get();
         stormsEnabled = STORMS_ENABLED.get();
         stormDays = STORM_DAYS.get();
+        launchEnabled = LAUNCH_ENABLED.get();
+        launchBreaksBlocks = LAUNCH_BREAKS_BLOCKS.get();
+        launchRadius = LAUNCH_RADIUS.get();
+        guideEnabled = GUIDE_ENABLED.get();
 
         // convert the list of strings into a set of items
         items = ITEM_STRINGS.get().stream()

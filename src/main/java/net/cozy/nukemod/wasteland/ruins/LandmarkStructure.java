@@ -36,25 +36,52 @@ public class LandmarkStructure extends Structure {
         MILITARY_BASE(48, 0, 16, 8, 7),
         POWER_PLANT(48, 0, 30, 8, 7),
         TRAIN_WRECK(46, 0, 12, 7, 6),
-        MOTEL(42, 0, 14, 7, 6);
+        MOTEL(42, 0, 14, 7, 6),
+        // Only a hatch shows above the ground, so the land around it matters little
+        AURELIAN_LAB(LabBuilder.SIZE, LabBuilder.DEPTH + 1, 7, 24, 12, LabBuilder.HATCH_X, LabBuilder.HATCH_Z),
+        KORVATHI_LAB(LabBuilder.SIZE, LabBuilder.DEPTH + 1, 7, 24, 12, LabBuilder.HATCH_X, LabBuilder.HATCH_Z),
+        // See MainSite
+        AURELIAN_MAIN_LAB(MainLabBuilder.SIZE, MainLabBuilder.DEPTH + 1, 12, 48, 8, MainLabBuilder.DOOR_X, MainLabBuilder.DOOR_Z),
+        KORVATHI_MAIN_LAB(MainLabBuilder.SIZE, MainLabBuilder.DEPTH + 1, 12, 48, 8, MainLabBuilder.DOOR_X, MainLabBuilder.DOOR_Z),
+        CRANE_TOWER(CraneTowerBuilder.SIZE, 0, CraneTowerBuilder.HEIGHT, 10, 8, CraneTowerBuilder.DOOR_X, CraneTowerBuilder.DOOR_Z);
 
         final int size;
         final int depth;
         final int height;
         final int maxRise;
         final int maxDrop;
+        final int doorX, doorZ; // only for those that can be tracked
 
         Kind(int size, int depth, int height, int maxRise, int maxDrop) {
+            this(size, depth, height, maxRise, maxDrop, -1, -1);
+        }
+
+        Kind(int size, int depth, int height, int maxRise, int maxDrop, int doorX, int doorZ) {
             this.size = size;
             this.depth = depth;
             this.height = height;
             this.maxRise = maxRise;
             this.maxDrop = maxDrop;
+            this.doorX = doorX;
+            this.doorZ = doorZ;
         }
 
         @Override
         public String getSerializedName() {
             return name().toLowerCase(Locale.ROOT);
+        }
+
+        boolean isLab() {
+            return this == AURELIAN_LAB || this == KORVATHI_LAB;
+        }
+
+        /** Those of the main_labs set. */
+        boolean isMain() {
+            return this == AURELIAN_MAIN_LAB || this == KORVATHI_MAIN_LAB || this == CRANE_TOWER;
+        }
+
+        boolean isTracked() {
+            return isLab() || isMain();
         }
     }
 
@@ -76,11 +103,13 @@ public class LandmarkStructure extends Structure {
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
         if (kind == Kind.SETTLEMENT) return SettlementSite.find(context);
+        if (kind.isMain()) return MainSite.find(context, kind);
+        if (MainSite.isNear(context, context.chunkPos().getMiddleBlockX(), context.chunkPos().getMiddleBlockZ(), kind.size)) return Optional.empty();
         if (isNearVillage(context, context.chunkPos())) return Optional.empty();
         if (GroundZero.isNear(context.randomState(), context.chunkPos().getMiddleBlockX(),
                 context.chunkPos().getMiddleBlockZ(), kind.size)) return Optional.empty();
 
-        if (kind != Kind.VAULT) return findSite(context, Rotation.getRandom(context.random()));
+        if (kind != Kind.VAULT && !kind.isLab()) return findSite(context, Rotation.getRandom(context.random()));
         // Turn the entrance until it faces open ground
         for (Rotation rotation : Rotation.getShuffled(context.random())) {
             Optional<GenerationStub> site = findSite(context, rotation);
@@ -106,11 +135,21 @@ public class LandmarkStructure extends Structure {
         int ground = heights[heights.length / 2];
         if (kind == Kind.VAULT) {
             // The entrance has to be level with the ground right there, and with the way that leads to it
-            ground = heightInFront(context, rotation, minX, minZ, VaultBuilder.DOOR_Z);
+            ground = heightAt(context, rotation, minX, minZ, VaultBuilder.DOOR_X, VaultBuilder.DOOR_Z);
             if (ground < 0) return Optional.empty();
             for (int distance = 1; distance <= 9; distance += 2) {
-                int height = heightInFront(context, rotation, minX, minZ, -distance);
+                int height = heightAt(context, rotation, minX, minZ, VaultBuilder.DOOR_X, -distance);
                 if (Math.abs(height - ground) > 1 + distance / 3) return Optional.empty();
+            }
+        }
+        if (kind.isLab()) {
+            ground = heightAt(context, rotation, minX, minZ, LabBuilder.HATCH_X, LabBuilder.HATCH_Z);
+            if (ground < 0) return Optional.empty();
+            for (int side = -3; side <= 3; side += 3) {
+                // Level with the ground to the sides, and with the way that leads to it
+                int beside = heightAt(context, rotation, minX, minZ, LabBuilder.HATCH_X + side, LabBuilder.HATCH_Z);
+                int before = heightAt(context, rotation, minX, minZ, LabBuilder.HATCH_X, LabBuilder.HATCH_Z + side + 6);
+                if (Math.abs(beside - ground) > 2 || Math.abs(before - ground) > 1 + (side + 6) / 4) return Optional.empty();
             }
         }
         if (heights[0] < ground - kind.maxDrop || heights[heights.length - 1] > ground + kind.maxRise) return Optional.empty();
@@ -122,9 +161,8 @@ public class LandmarkStructure extends Structure {
                 builder -> builder.addPiece(new LandmarkPiece(kind, seed, rotation, minX, y, minZ))));
     }
 
-    // Ground height in line with the vault's door
-    private int heightInFront(GenerationContext context, Rotation rotation, int minX, int minZ, int z) {
-        BlockPos pos = LandmarkBuilder.rotate(VaultBuilder.DOOR_X, z, kind.size, rotation);
+    private int heightAt(GenerationContext context, Rotation rotation, int minX, int minZ, int x, int z) {
+        BlockPos pos = LandmarkBuilder.rotate(x, z, kind.size, rotation);
         return groundHeight(context, minX + pos.getX(), minZ + pos.getZ());
     }
 

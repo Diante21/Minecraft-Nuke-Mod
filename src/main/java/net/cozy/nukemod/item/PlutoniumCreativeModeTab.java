@@ -19,6 +19,10 @@ public class PlutoniumCreativeModeTab {
                                 output.accept(PlutoniumItems.PLUTONIUM_SWORD.get());
                                 output.accept(PlutoniumItems.PLUTONIUM_AXE.get());
                                 output.accept(PlutoniumItems.PLUTONIUM_SHOVEL.get());
+                                output.accept(PlutoniumItems.PLUTONIUM_HELMET.get());
+                                output.accept(PlutoniumItems.PLUTONIUM_CHESTPLATE.get());
+                                output.accept(PlutoniumItems.PLUTONIUM_LEGGINGS.get());
+                                output.accept(PlutoniumItems.PLUTONIUM_BOOTS.get());
                             })
                             .build());
 

@@ -55,6 +55,7 @@ import net.minecraft.world.phys.AABB;
 import javax.annotation.Nullable;
 import java.util.Locale;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 /**
  * The friendly people of the wasteland. Traders deal in scrap metal, guards shoot anything hostile,
@@ -79,7 +80,7 @@ public class Survivor extends AbstractVillager {
     private static final int GRUDGE_TICKS = 24000;           // how long nobody trades with someone who hurt one of them
     private static final double ALARM_RANGE = 48;
     private static final float DAMAGE_FROM_CREATURES = 0.4f; // so settlements last
-    private static final int LINES = 9;                      // things settlers say, see en_us.json
+    private static final int LINES = 17;                      // things settlers say, see en_us.json
     private static final int GUARD_LINES = 4;
     public static final int VARIANTS = 3;                    // settler outfits, see textures/entity/survivor_settler_*.png
 
@@ -264,20 +265,24 @@ public class Survivor extends AbstractVillager {
     // Finding cities can take a moment, so that happens in the background
     private void giveDirections(Player player) {
         if (!(level() instanceof ServerLevel level)) return;
-        BlockPos here = blockPosition();
+        findDirections(level, blockPosition(), line -> say(player, line));
+    }
+
+    /** Works out where the nearest city is and passes on a sentence about it, a moment later. */
+    public static void findDirections(ServerLevel level, BlockPos here, Consumer<Component> listener) {
         Util.backgroundExecutor().execute(() -> {
             HighwayNetwork network = HighwayNetwork.get(level);
             HighwayNetwork.Place city = network == null ? null : network.nearestCity(here.getX(), here.getZ());
             level.getServer().execute(() -> {
                 if (city == null) {
-                    say(player, Component.translatable("dialog.nukemod.settler.1"));
+                    listener.accept(Component.translatable("dialog.nukemod.settler.3"));
                     return;
                 }
                 int dx = city.x() - here.getX(), dz = city.z() - here.getZ();
                 String[] names = {"south", "southwest", "west", "northwest", "north", "northeast", "east", "southeast"};
                 String direction = names[Math.floorMod(Math.round((float) (Math.atan2(-dx, dz) / (Math.PI / 4))), 8)];
                 int distance = (int) Math.round(Math.hypot(dx, dz) / 50) * 50;
-                say(player, Component.translatable("dialog.nukemod.directions", city.name(), distance,
+                listener.accept(Component.translatable("dialog.nukemod.directions", city.name(), distance,
                         Component.translatable("direction.nukemod." + direction)));
             });
         });

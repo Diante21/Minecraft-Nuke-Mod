@@ -17,7 +17,11 @@ public class WastelandArmorItem extends ArmorItem {
     private final ArmorSet set;
 
     public WastelandArmorItem(ArmorSet set, Type type) {
-        super(set, type, new Item.Properties());
+        this(set, type, new Item.Properties());
+    }
+
+    protected WastelandArmorItem(ArmorSet set, Type type, Properties properties) {
+        super(set, type, properties);
         this.set = set;
     }
 
@@ -34,6 +38,9 @@ public class WastelandArmorItem extends ArmorItem {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         if (set.shielding > 0) {
             tooltip.add(Component.translatable("tooltip.nukemod.shielding", Math.round(set.shielding * 100)).withStyle(ChatFormatting.GREEN));
+        }
+        if (set == ArmorSet.URANIUM || set == ArmorSet.PLUTONIUM) {
+            tooltip.add(Component.translatable("tooltip.nukemod.lead_lined").withStyle(ChatFormatting.GRAY));
         }
     }
 }

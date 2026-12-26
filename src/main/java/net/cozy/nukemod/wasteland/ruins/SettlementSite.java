@@ -105,10 +105,11 @@ final class SettlementSite {
         }
         return !LandmarkStructure.isNearVillage(context, new ChunkPos(x >> 4, z >> 4))
                 && !GroundZero.isNear(context.randomState(), x, z, SIZE)
-                && !isNearOtherTown(context, x, z) && !network.isNearCity(x, z, CITY_DISTANCE) && !isNearLandmark(context, x, z);
+                && !isNearOtherTown(context, x, z) && !network.isNearCity(x, z, CITY_DISTANCE) && !isNearLandmark(context, x, z)
+                && !MainSite.isNear(context, x, z, SIZE);
     }
 
-    private static RandomSpreadStructurePlacement placement(Structure.GenerationContext context, String name) {
+    static RandomSpreadStructurePlacement placement(Structure.GenerationContext context, String name) {
         StructureSet set = context.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(new ResourceLocation(NukeMod.MOD_ID, name));
         return set != null && set.placement() instanceof RandomSpreadStructurePlacement placement ? placement : null;
     }

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"The Third Finger\",author:\"Colonel Iva Stroud\",pages:[\"{\\\"text\\\": \\\"Marshal, you asked who fired first. You will not like the answer. It was not Aurelia.\\\"}\",\"{\\\"text\\\": \\\"I found a man from the Cranewell Corporation in vault nine. He had arrived three days BEFORE the bombs, with his whole family.\\\"}\",\"{\\\"text\\\": \\\"He talked, in the end. Forty missiles from company land, twenty for each of us. Then they only had to wait.\\\"}\",\"{\\\"text\\\": \\\"We were two men with knives in a dark room. He was the one who shouted.\\\"}\",\"{\\\"text\\\": \\\"He keeps our launch codes in his tower, and his desk opens only with the keys of both countries. A trophy, he calls it.\\\"}\",\"{\\\"text\\\": \\\"Take our key there. Find one of theirs. Shake their hand if you must.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

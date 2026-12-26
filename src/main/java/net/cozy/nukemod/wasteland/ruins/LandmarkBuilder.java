@@ -1,12 +1,23 @@
 package net.cozy.nukemod.wasteland.ruins;
 
+import net.cozy.nukemod.NukeMod;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+
+import java.util.List;
 
 /** What the vault and the landmarks above ground share. The ground layer is y = 0 and the front is at z = 0. */
 abstract class LandmarkBuilder extends StructureCanvas {
@@ -57,5 +68,15 @@ abstract class LandmarkBuilder extends StructureCanvas {
     /** One of these, always the same for this landmark if the calls come in the same order. */
     final <T> T pick(T[] options) {
         return options[(int) (random.nextFloat() * options.length)];
+    }
+
+    /** A lectern with one of the records in loot_tables/lore on it. */
+    final void openBook(int x, int y, int z, Direction facing, String record) {
+        put(x, y, z, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, facing).setValue(LecternBlock.HAS_BOOK, true));
+        BlockPos pos = world(x, y, z);
+        if (!chunk.isInside(pos) || !(level.getBlockEntity(pos) instanceof LecternBlockEntity lectern)) return;
+        List<ItemStack> book = level.getLevel().getServer().getLootData().getLootTable(new ResourceLocation(NukeMod.MOD_ID, "lore/" + record))
+                .getRandomItems(new LootParams.Builder(level.getLevel()).create(LootContextParamSets.EMPTY), piece.seed);
+        if (!book.isEmpty()) lectern.setBook(book.get(0));
     }
 }

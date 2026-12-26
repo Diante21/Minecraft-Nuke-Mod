@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Arc Rifle: Field Notes\",author:\"Armorer T. Vell\",pages:[\"{\\\"text\\\": \\\"A bullet stops at the first man. Ours doesn't. The arc jumps from one target to the next until it has nowhere left to go.\\\"}\",\"{\\\"text\\\": \\\"One energy cell a shot. Do not fire it near the coil. We lost the coil, the wall and Benno's eyebrows.\\\"}\",\"{\\\"text\\\": \\\"Only one prototype for each site. It stays in the armory, and only the director's keycard opens that door.\\\"}\",\"{\\\"text\\\": \\\"The sentries know the card as well. Hold it up and they let you pass. Shoot one and no card will help you.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

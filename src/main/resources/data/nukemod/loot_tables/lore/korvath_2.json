@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Project Goliath\",author:\"Surgeon-Major V. Rusk\",pages:[\"{\\\"text\\\": \\\"Goal: a soldier who needs no armor, no sleep and no reasons.\\\"}\",\"{\\\"text\\\": \\\"Subject 4 grew a head taller in one night. He bent the bed frame. He apologized for it.\\\"}\",\"{\\\"text\\\": \\\"Subject 11 lifts a field gun on his own. He no longer apologizes. He no longer speaks much at all.\\\"}\",\"{\\\"text\\\": \\\"They are green now, all of them. They follow whoever is largest. This morning that stopped being the sergeant.\\\"}\",\"{\\\"text\\\": \\\"We have two hundred in the southern barracks. The doors there are only wood. I have written to the Marshal about the doors.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

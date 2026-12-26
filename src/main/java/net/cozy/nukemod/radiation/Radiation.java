@@ -111,7 +111,8 @@ public final class Radiation {
 
     static float protection(Player player) {
         float factor = (float) (double) Config.radiationRate;
-        if (player.hasEffect(RadiationItems.RAD_RESISTANCE.get())) factor *= 0.5f;
+        MobEffectInstance resistance = player.getEffect(RadiationItems.RAD_RESISTANCE.get());
+        if (resistance != null) factor *= resistance.getAmplifier() > 0 ? 0 : 0.5f; // Rad-X halves it, the Lazarus Serum stops it
         return factor;
     }
 

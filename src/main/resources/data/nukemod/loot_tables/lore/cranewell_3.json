@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Order 06:12\",author:\"Launch Control\",pages:[\"{\\\"text\\\": \\\"Eight sites ready. Forty missiles, no markings. Twenty north, twenty south.\\\"}\",\"{\\\"text\\\": \\\"06:12. Mr. Crane pressed it himself. He asked us to hold his coffee.\\\"}\",\"{\\\"text\\\": \\\"06:14. Aurelia launches at Korvath. 06:19. Korvath launches at Aurelia. Neither has looked our way.\\\"}\",\"{\\\"text\\\": \\\"06:31. All vaults report as sold out.\\\"}\",\"{\\\"text\\\": \\\"Mr. Crane says it was the best quarter in the history of the company. Then he asked where his coffee was.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

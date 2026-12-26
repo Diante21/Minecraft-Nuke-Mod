@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "nukemod:block/launch_console_side",
+    "up": "nukemod:block/launch_console_top",
+    "down": "nukemod:block/launch_console_side",
+    "east": "nukemod:block/launch_console_side",
+    "west": "nukemod:block/launch_console_side",
+    "south": "nukemod:block/launch_console_side",
+    "north": "nukemod:block/launch_console_front"
+  }
+}

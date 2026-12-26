@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "STS",
+    "LUL"
+  ],
+  "key": {
+    "S": {
+      "item": "nukemod:scrap_metal"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "L": {
+      "item": "nukemod:lead_ingot"
+    },
+    "U": {
+      "item": "nukemod:uranium_ingot"
+    }
+  },
+  "result": {
+    "item": "nukemod:mini_nuke",
+    "count": 2
+  }
+}

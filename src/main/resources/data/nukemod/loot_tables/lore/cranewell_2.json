@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Forecast for the Board\",author:\"Silas Crane\",pages:[\"{\\\"text\\\": \\\"Sales of vaults: poor. People buy umbrellas when it rains, gentlemen, and it will not rain.\\\"}\",\"{\\\"text\\\": \\\"Aurelia and Korvath have argued for sixty years without one shot. That is sixty years without one customer.\\\"}\",\"{\\\"text\\\": \\\"So I ask the board to look at the end of the world as a market. No taxes. No laws. No competition.\\\"}\",\"{\\\"text\\\": \\\"Who owns the last clean water owns everyone who drinks. Who owns the vaults decides who comes out.\\\"}\",\"{\\\"text\\\": \\\"The vote was nine against one. I was the one. I have accepted nine resignations.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

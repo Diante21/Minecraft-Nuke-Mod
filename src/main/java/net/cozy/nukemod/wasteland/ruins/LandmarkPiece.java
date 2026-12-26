@@ -1,5 +1,6 @@
 package net.cozy.nukemod.wasteland.ruins;
 
+import net.cozy.nukemod.labs.Nation;
 import net.cozy.nukemod.wasteland.WastelandWorldgen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -40,6 +41,11 @@ public class LandmarkPiece extends StructurePiece {
         return boundingBox.minY() + kind.depth;
     }
 
+    /** Where a tracker leads to: the hatch of a small lab, and the front door of the others. */
+    BlockPos entrance() {
+        return LandmarkBuilder.rotate(kind.doorX, kind.doorZ, kind.size, rotation).offset(boundingBox.minX(), ground(), boundingBox.minZ());
+    }
+
     @Override
     protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
         tag.putString("Kind", kind.name());
@@ -57,6 +63,11 @@ public class LandmarkPiece extends StructurePiece {
             case MILITARY_BASE -> new MilitaryBaseBuilder(this, level, chunkBox);
             case POWER_PLANT -> new PowerPlantBuilder(this, level, chunkBox);
             case TRAIN_WRECK -> new TrainWreckBuilder(this, level, chunkBox);
+            case AURELIAN_LAB -> new LabBuilder(this, level, chunkBox, Nation.AURELIA);
+            case KORVATHI_LAB -> new LabBuilder(this, level, chunkBox, Nation.KORVATH);
+            case AURELIAN_MAIN_LAB -> new MainLabBuilder(this, level, chunkBox, Nation.AURELIA);
+            case KORVATHI_MAIN_LAB -> new MainLabBuilder(this, level, chunkBox, Nation.KORVATH);
+            case CRANE_TOWER -> new CraneTowerBuilder(this, level, chunkBox);
             case MOTEL -> new MotelBuilder(this, level, chunkBox);
             default -> new SurfaceLandmarkBuilder(this, level, chunkBox);
         };

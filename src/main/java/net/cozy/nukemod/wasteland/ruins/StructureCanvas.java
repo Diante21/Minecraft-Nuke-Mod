@@ -6,6 +6,8 @@ import net.cozy.nukemod.creatures.Packs;
 import net.cozy.nukemod.materials.WastelandMaterials;
 import net.cozy.nukemod.nn.zombies.SmartZombieEntity;
 import net.cozy.nukemod.nn.zombies.SmartZombieSpawning;
+import net.cozy.nukemod.powerarmor.PowerArmorItems;
+import net.cozy.nukemod.powerarmor.PowerArmorSuit;
 import net.cozy.nukemod.settlers.Survivor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -146,6 +148,17 @@ abstract class StructureCanvas {
                 mob instanceof SmartZombieEntity ? new SmartZombieSpawning.PackMember(level.getRandom()) : new Packs.Member(), null);
         prepare.accept(mob);
         level.addFreshEntityWithPassengers(mob);
+    }
+
+    /** A wrecked suit of power armor. */
+    final void wreckedSuit(int x, int y, int z, Direction facing) {
+        BlockPos pos = world(x, y, z);
+        if (!chunk.isInside(pos)) return;
+        PowerArmorSuit suit = PowerArmorItems.SUIT.get().create(level.getLevel());
+        if (suit == null) return;
+        suit.wreck();
+        suit.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, rotation.rotate(facing).toYRot(), 0);
+        level.addFreshEntity(suit);
     }
 
     /** Someone who lives here and stays within the radius. */

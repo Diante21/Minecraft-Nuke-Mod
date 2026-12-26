@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LPL",
+    "PAP",
+    "LPL"
+  ],
+  "key": {
+    "P": {
+      "item": "nukemod:plutonium_ingot"
+    },
+    "L": {
+      "item": "nukemod:lead_ingot"
+    },
+    "A": {
+      "item": "nukemod:uranium_chestplate"
+    }
+  },
+  "result": {
+    "item": "nukemod:plutonium_chestplate"
+  }
+}

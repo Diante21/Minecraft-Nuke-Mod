@@ -1,6 +1,7 @@
 package net.cozy.nukemod.radiation;
 
 import net.cozy.nukemod.NukeMod;
+import net.cozy.nukemod.powerarmor.PowerArmorClient;
 import net.cozy.nukemod.sounds.ModSounds;
 import net.cozy.nukemod.wasteland.storm.StormClient;
 import net.minecraft.client.Minecraft;
@@ -110,6 +111,11 @@ public final class RadiationHud {
             int seconds = radX.getDuration() / 20;
             graphics.drawString(font, Component.translatable("hud.nukemod.rad_x", seconds / 60, String.format("%02d", seconds % 60)),
                     X, lineY, 0xE8A23A);
+            lineY += 10;
+        }
+        Component power = PowerArmorClient.status(player);
+        if (power != null) {
+            graphics.drawString(font, power, X, lineY, 0xFFFFFF);
             lineY += 10;
         }
         Component storm = StormClient.status(player);

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Your Place in the Vault\",author:\"Cranewell Sales Office\",pages:[\"{\\\"text\\\": \\\"The end of the world? Not for you!\\\"}\",\"{\\\"text\\\": \\\"A Cranewell vault keeps your family safe for two hundred years. Real beds! Real walls! Almost real food!\\\"}\",\"{\\\"text\\\": \\\"Ask about our payment plans. Aurelian and Korvathi money are both welcome.\\\"}\",\"{\\\"text\\\": \\\"Do not wait for the war. Prices go up on the day it starts.\\\"}\",\"{\\\"text\\\": \\\"Cranewell. Your future, secured.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

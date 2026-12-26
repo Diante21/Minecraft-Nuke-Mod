@@ -176,6 +176,8 @@ class MilitaryBaseBuilder extends LandmarkBuilder {
         put(41, 1, 18, Blocks.TNT);
         put(42, 1, 18, Blocks.TNT);
         put(41, 1, 10, Blocks.SMITHING_TABLE);
+        for (int z = 13; z <= 15; z++) put(43, 0, z, z == 14 ? Blocks.YELLOW_CONCRETE : Blocks.BLACK_CONCRETE);
+        wreckedSuit(43, 1, 14, Direction.WEST);
         // Radar dish
         for (int y = 6; y <= 8; y++) put(37, y, 14, Blocks.POLISHED_DEEPSLATE);
         for (int dx = -2; dx <= 2; dx++) {

@@ -39,6 +39,14 @@
     {
       "structure": "nukemod:motel",
       "weight": 4
+    },
+    {
+      "structure": "nukemod:aurelian_lab",
+      "weight": 4
+    },
+    {
+      "structure": "nukemod:korvathi_lab",
+      "weight": 4
     }
   ],
   "placement": {

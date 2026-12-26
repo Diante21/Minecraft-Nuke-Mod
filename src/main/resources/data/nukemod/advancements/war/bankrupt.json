@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "item": "nukemod:hostile_takeover"
+    },
+    "title": {
+      "translate": "advancements.nukemod.bankrupt.title"
+    },
+    "description": {
+      "translate": "advancements.nukemod.bankrupt.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "nukemod:silas_crane"
+        }
+      }
+    }
+  },
+  "parent": "nukemod:war/launch_keys"
+}

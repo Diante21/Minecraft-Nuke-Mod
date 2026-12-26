@@ -1,5 +1,8 @@
 package net.cozy.nukemod.item;
 
+import net.cozy.nukemod.materials.ArmorSet;
+import net.cozy.nukemod.materials.WastelandArmorItem;
+import net.minecraft.world.item.ArmorItem;
 import net.cozy.nukemod.NukeMod;
 import net.cozy.nukemod.item.custom.UraniumItemTiers.TieredItemTiers;
 import net.minecraft.world.item.AxeItem;
@@ -33,6 +36,19 @@ public class PlutoniumItems {
 
     public static final RegistryObject<Item> PLUTONIUM_SHOVEL = ITEMS.register("plutonium_shovel",
             () -> new ShovelItem(TieredItemTiers.PLUTONIUM, 1.5f, -3.0f, new Item.Properties()));
+
+    // Lined with lead, so that it protects from radiation instead of giving it off
+    public static final RegistryObject<Item> PLUTONIUM_HELMET = ITEMS.register("plutonium_helmet",
+            () -> new WastelandArmorItem(ArmorSet.PLUTONIUM, ArmorItem.Type.HELMET));
+
+    public static final RegistryObject<Item> PLUTONIUM_CHESTPLATE = ITEMS.register("plutonium_chestplate",
+            () -> new WastelandArmorItem(ArmorSet.PLUTONIUM, ArmorItem.Type.CHESTPLATE));
+
+    public static final RegistryObject<Item> PLUTONIUM_LEGGINGS = ITEMS.register("plutonium_leggings",
+            () -> new WastelandArmorItem(ArmorSet.PLUTONIUM, ArmorItem.Type.LEGGINGS));
+
+    public static final RegistryObject<Item> PLUTONIUM_BOOTS = ITEMS.register("plutonium_boots",
+            () -> new WastelandArmorItem(ArmorSet.PLUTONIUM, ArmorItem.Type.BOOTS));
 
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);

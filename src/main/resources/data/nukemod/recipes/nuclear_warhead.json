@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LPL",
+    "PTP",
+    "LUL"
+  ],
+  "key": {
+    "L": {
+      "item": "nukemod:lead_ingot"
+    },
+    "P": {
+      "item": "nukemod:plutonium_ingot"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "U": {
+      "item": "nukemod:uranium_block"
+    }
+  },
+  "result": {
+    "item": "nukemod:nuclear_warhead",
+    "count": 1
+  }
+}

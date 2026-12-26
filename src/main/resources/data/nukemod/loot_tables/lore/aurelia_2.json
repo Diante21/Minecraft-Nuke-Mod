@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Project Lazarus\",author:\"Dr. Sefa Okonry\",pages:[\"{\\\"text\\\": \\\"Goal: a serum that lets the body live with radiation. If the bombs fall, Aurelia will walk out of the shelters first.\\\"}\",\"{\\\"text\\\": \\\"Trial 9. The volunteers survived a dose that should have killed them in an hour. We opened the good wine.\\\"}\",\"{\\\"text\\\": \\\"Trial 9, day 12. Their skin is coming off. They feel no pain. They have stopped answering to their names.\\\"}\",\"{\\\"text\\\": \\\"Trial 9, day 20. They heal faster next to the reactor. They also hunt together. We never taught them that.\\\"}\",\"{\\\"text\\\": \\\"The board wants it in the drinking water of every city before winter. I signed. God forgive me, I signed.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

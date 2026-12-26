@@ -2,6 +2,7 @@ package net.cozy.nukemod.creatures;
 
 import net.cozy.nukemod.NukeMod;
 import net.cozy.nukemod.entities.ModEntities;
+import net.cozy.nukemod.guide.WastelandGuide;
 import net.cozy.nukemod.settlers.Survivor;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -53,6 +54,10 @@ public final class CreatureTypes {
             () -> EntityType.Builder.of(DreadclawEntity::new, MobCategory.MONSTER).sized(1.4f, 2.8f).clientTrackingRange(10).build("dreadclaw"));
     public static final RegistryObject<EntityType<SewerGatorEntity>> SEWER_GATOR = TYPES.register("sewer_gator",
             () -> EntityType.Builder.of(SewerGatorEntity::new, MobCategory.MONSTER).sized(1.2f, 0.8f).clientTrackingRange(10).build("sewer_gator"));
+    public static final RegistryObject<EntityType<SentryBotEntity>> SENTRY_BOT = TYPES.register("sentry_bot",
+            () -> EntityType.Builder.of(SentryBotEntity::new, MobCategory.MONSTER).sized(0.95f, 1.85f).clientTrackingRange(8).build("sentry_bot"));
+    public static final RegistryObject<EntityType<CraneEntity>> CRANE = TYPES.register("silas_crane",
+            () -> EntityType.Builder.of(CraneEntity::new, MobCategory.MONSTER).sized(1.2f, 2.8f).fireImmune().clientTrackingRange(12).build("silas_crane"));
     public static final RegistryObject<EntityType<SuperMutantEntity>> SUPER_MUTANT = TYPES.register("super_mutant",
             () -> EntityType.Builder.of(SuperMutantEntity::new, MobCategory.MONSTER).sized(1.1f, 2.5f).clientTrackingRange(10).build("super_mutant"));
     public static final RegistryObject<EntityType<MutantBomberEntity>> MUTANT_BOMBER = TYPES.register("mutant_bomber",
@@ -61,6 +66,8 @@ public final class CreatureTypes {
             () -> EntityType.Builder.of(MutantBehemothEntity::new, MobCategory.MONSTER).sized(2.4f, 4.9f).clientTrackingRange(12).build("mutant_behemoth"));
     public static final RegistryObject<EntityType<Survivor>> SURVIVOR = TYPES.register("survivor",
             () -> EntityType.Builder.<Survivor>of(Survivor::new, MobCategory.MISC).sized(0.6f, 1.95f).clientTrackingRange(10).build("survivor"));
+    public static final RegistryObject<EntityType<WastelandGuide>> GUIDE = TYPES.register("guide",
+            () -> EntityType.Builder.of(WastelandGuide::new, MobCategory.MISC).sized(0.6f, 1.95f).fireImmune().noSave().clientTrackingRange(10).build("guide"));
 
     static {
         egg("smart_zombie", ModEntities.SMART_ZOMBIE, 0x5C4A3A, 0xD8C83A);
@@ -75,10 +82,13 @@ public final class CreatureTypes {
         egg("cave_ghoul", CAVE_GHOUL, 0x9A9094, 0xB07878);
         egg("dreadclaw", DREADCLAW, 0x68563C, 0xFAAA1E);
         egg("sewer_gator", SEWER_GATOR, 0x4A5C3A, 0xBEF03C);
+        egg("sentry_bot", SENTRY_BOT, 0xCDD4DC, 0x3460BE);
+        egg("silas_crane", CRANE, 0xE2B034, 0x1E1C20);
         egg("super_mutant", SUPER_MUTANT, 0x7E8E48, 0x4A3424);
         egg("mutant_bomber", MUTANT_BOMBER, 0x969646, 0xB02C20);
         egg("mutant_behemoth", MUTANT_BEHEMOTH, 0x687C46, 0xB22C22);
         egg("survivor", SURVIVOR, 0x6B5A3E, 0x4F9A5A);
+        egg("guide", GUIDE, 0x22304E, 0xB02A2E);
     }
 
     private CreatureTypes() {
@@ -106,10 +116,13 @@ public final class CreatureTypes {
         event.put(CAVE_GHOUL.get(), CaveGhoulEntity.createAttributes().build());
         event.put(DREADCLAW.get(), DreadclawEntity.createAttributes().build());
         event.put(SEWER_GATOR.get(), SewerGatorEntity.createAttributes().build());
+        event.put(SENTRY_BOT.get(), SentryBotEntity.createAttributes().build());
+        event.put(CRANE.get(), CraneEntity.createAttributes().build());
         event.put(SUPER_MUTANT.get(), SuperMutantEntity.createAttributes().build());
         event.put(MUTANT_BOMBER.get(), MutantBomberEntity.createAttributes().build());
         event.put(MUTANT_BEHEMOTH.get(), MutantBehemothEntity.createAttributes().build());
         event.put(SURVIVOR.get(), Survivor.createAttributes().build());
+        event.put(GUIDE.get(), WastelandGuide.createAttributes().build());
     }
 
     @SubscribeEvent
@@ -135,6 +148,8 @@ public final class CreatureTypes {
         event.register(DREADCLAW.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 UndergroundSpawning.rule(DreadclawEntity.class, 20, 96), SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(SEWER_GATOR.get(), SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(SENTRY_BOT.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(SUPER_MUTANT.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 SuperMutantEntity::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);

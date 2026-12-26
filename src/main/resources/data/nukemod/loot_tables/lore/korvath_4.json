@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Final Log\",author:\"Silo Captain M. Tarrov\",pages:[\"{\\\"text\\\": \\\"All silos closed. All keys in the safe. I write this because someone will ask.\\\"}\",\"{\\\"text\\\": \\\"06:12. Our screens show forty missiles from the north. Aurelia has begun it, on a holiday morning.\\\"}\",\"{\\\"text\\\": \\\"06:19. The Marshal gives the word. We open the silos. Seven minutes. We were never ready, whatever they say of us.\\\"}\",\"{\\\"text\\\": \\\"06:33. No more word from the capital.\\\"}\",\"{\\\"text\\\": \\\"If you find this and you are Aurelian: you fired first. I saw it with my own eyes.\\\"}\",\"{\\\"text\\\": \\\"I would like to know why.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

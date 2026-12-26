@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Order of the Union No. 88\",author:\"Marshal Oren Drask\",pages:[\"{\\\"text\\\": \\\"Soldiers of the Union! Aurelia has stolen the Meridian mines and calls it a survey.\\\"}\",\"{\\\"text\\\": \\\"They have the finer coats and the finer speeches. We have the deeper mines and the longer memory.\\\"}\",\"{\\\"text\\\": \\\"Secret works are to be built on both sides of the line, below the ground, with nothing to be seen from above.\\\"}\",\"{\\\"text\\\": \\\"Each work will have its own prototype, its own guards and its own orders. No work may know where the others are.\\\"}\",\"{\\\"text\\\": \\\"What is ours will be ours again, or it will be nobody's.\\\"}\"]}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
